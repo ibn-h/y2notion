@@ -1,8 +1,10 @@
+import URLForm from "./components/urlForm";
+
 function Home() {
   return (
-    <div>
+    <div className="p-6">
       <h1>YouTube to Notion converter</h1>
-      <p>In development...</p>
+      <URLForm />
     </div>
   );
 }
