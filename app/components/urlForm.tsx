@@ -3,19 +3,21 @@
 import { useState } from "react";
 
 function URLForm() {
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState("https://www.youtube.com/watch?v=DHjqpvDnNGE");
 
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault();
+
+    console.log("Doing POST request with url: " + url);
 
     const response = await fetch(
       "http://localhost:3000/api/youtube-to-markdown",
       {
         method: "POST",
         headers: {
-          "Content-Type": "Application/json",
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({ URL: url }),
+        body: JSON.stringify({ url }),
       },
     );
 
@@ -31,7 +33,6 @@ function URLForm() {
             placeholder="YouTube video URL..."
             className="form-control text-xs"
             onChange={(e) => setUrl(e.target.value)}
-            value={"https://www.youtube.com/watch?v=ba_vrnfalYE"}
           />
         </div>
 

@@ -3,16 +3,20 @@ import { getTranscript } from "@/app/lib/transcript";
 
 export async function POST(request: Request) {
   console.log("Received POST request");
+  const body = await request.json();
+
+  console.log(body);
 
   try {
-    const { URL } = await request.json();
-
-    const transcript = await getTranscript(URL);
+    const transcript = await getTranscript(body.url);
 
     return NextResponse.json({ msg: "ok" });
   } catch (error) {
     console.error(error);
 
-    NextResponse.json({ error: "Failed to convert video" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to convert video" },
+      { status: 500 },
+    );
   }
 }

@@ -1,6 +1,7 @@
-import { YoutubeTranscript } from "@danielxceron/youtube-transcript";
+import { fetchTranscript } from "youtube-transcript-plus";
 
-export async function getTranscript(URL: string) {
-  const transcript = await YoutubeTranscript.fetchTranscript(URL);
-  console.log("Received transcript: ", transcript);
+export async function getTranscript(url: string) {
+  const transcript = await fetchTranscript(url);
+
+  return transcript;
 }
