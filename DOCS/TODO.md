@@ -4,7 +4,7 @@
 
 - []Add functionality to save summary to Notion in a test environment
   - [x]Bring user to auhtorization page to get permission to create a page.
-  - []Create page on user's Notion workspace.
+  - [x]Create page on user's Notion workspace.
 
 ## Backlog
 

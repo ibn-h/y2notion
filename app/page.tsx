@@ -13,7 +13,7 @@ function Home() {
       <h1>YouTube to Notion converter</h1>
       <URLForm onSummary={setSummary} />
       <div className="w-full flex items-center justify-start gap-4">
-        <SaveToNotionButton />
+        <SaveToNotionButton summary={summary} />
       </div>
       <div>
         <ReactMarkdown>{summary}</ReactMarkdown>
