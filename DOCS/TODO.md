@@ -1,16 +1,22 @@
 # TODO
 
-## In Progress
+## Not Started
 
-- []Add functionality to save summary to Notion in a test environment
-  - [x]Bring user to auhtorization page to get permission to create a page.
-  - [x]Create page on user's Notion workspace.
+- Make the Notion pages get saved to the location of the user's choice.
+- Create a sleek modern UI for the homepage. Make sure to improve the UI of the markdown viewer. Also settle on a design system: choose a color scheme, typography and determine the spacing.
+- Add a copy button to the Markdown viewer.
+- Add UI states to the buttons and to the markdown viewer.
+
+## In Progress
 
 ## Backlog
 
 ## Done
+
 - [x]Make youtube-to-markdown route
   - [x]Make transcript function
   - [x]Make groq summarizer function
-- [x]Toon summary in frontend
-
+- [x]Show summary in frontend
+- [x]Add functionality to save summary to Notion in a test environment
+  - [x]Bring user to authorization page to get permission to create a page.
+  - [x]Create page on user's Notion workspace.
