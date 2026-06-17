@@ -29,7 +29,5 @@ export async function summarizeToMd(transcript: TranscriptSegment[]) {
     model: "openai/gpt-oss-20b",
   });
 
-  console.log(chatCompletion.choices[0]?.message?.content || "");
-
   return chatCompletion.choices[0]?.message?.content || "";
 }

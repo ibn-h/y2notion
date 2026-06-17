@@ -3,10 +3,7 @@ import { getTranscript } from "@/app/lib/transcript";
 import { summarizeToMd } from "@/app/lib/groq";
 
 export async function POST(request: Request) {
-  console.log("Received POST request");
   const body = await request.json();
-
-  console.log(body);
 
   try {
     const transcript = await getTranscript(body.url);

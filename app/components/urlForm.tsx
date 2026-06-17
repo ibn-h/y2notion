@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 
-function URLForm() {
+type Props = {
+  onSummary: (summary: string) => void;
+};
+
+function URLForm({ onSummary }: Props) {
   const [url, setUrl] = useState("https://www.youtube.com/watch?v=DHjqpvDnNGE");
 
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault();
-
-    console.log("Doing POST request with url: " + url);
 
     const response = await fetch(
       "http://localhost:3000/api/youtube-to-markdown",
@@ -21,7 +23,8 @@ function URLForm() {
       },
     );
 
-    const data = await response.json();
+    const { summary } = await response.json();
+    onSummary(summary);
   };
 
   return (
