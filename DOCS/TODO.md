@@ -9,6 +9,8 @@
 
 ## In Progress
 
+- []Create a design system where you determine the color scheme and typography.
+
 ## Backlog
 
 ## Done
