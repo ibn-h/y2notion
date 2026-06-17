@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getTranscript } from "@/app/lib/transcript";
+import { summarizeToMd } from "@/app/lib/groq";
 
 export async function POST(request: Request) {
   console.log("Received POST request");
@@ -9,6 +10,7 @@ export async function POST(request: Request) {
 
   try {
     const transcript = await getTranscript(body.url);
+    const summary = await summarizeToMd(transcript);
 
     return NextResponse.json({ msg: "ok" });
   } catch (error) {
