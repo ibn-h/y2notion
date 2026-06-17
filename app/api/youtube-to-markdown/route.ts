@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     const transcript = await getTranscript(body.url);
     const summary = await summarizeToMd(transcript);
 
-    return NextResponse.json({ msg: "ok" });
+    return NextResponse.json({ msg: "ok", summary });
   } catch (error) {
     console.error(error);
 
