@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 
 type Props = {
   onSummary: (summary: string) => void;
@@ -15,21 +16,27 @@ function URLForm({ onSummary }: Props) {
 
     setLoading(true);
 
-    const response = await fetch(
-      "http://localhost:3000/api/youtube-to-markdown",
-      {
+    try {
+      const response = await fetch("/api/youtube-to-markdown", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ url }),
-      },
-    );
+      });
+
+      if (!response.ok) throw new Error();
+      const { summary } = await response.json();
+      onSummary(summary);
+
+      toast.success("Successfully generated summary.");
+    } catch (error) {
+      toast.error(
+        "Something went wrong while trying to generate summary, try again later.",
+      );
+    }
 
     setLoading(false);
-
-    const { summary } = await response.json();
-    onSummary(summary);
   };
 
   return (

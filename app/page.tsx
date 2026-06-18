@@ -5,6 +5,7 @@ import SaveToNotionButton from "./components/saveToNotionButton";
 import CopyButton from "./components/copyButton";
 import MarkdownPreview from "./components/markdownPreview";
 
+import { Toaster } from "sonner";
 import { useState } from "react";
 
 function Home() {
@@ -12,6 +13,8 @@ function Home() {
 
   return (
     <div className="p-6 flex flex-col items-center justify-center max-w-100 mx-auto md:max-w-2xl">
+      <Toaster />
+
       <div className="flex items-center justify-center flex-col max-w-100">
         <h1 className="mb-3">YouTube to Notion</h1>
         <p className="text-center text-sm mb-6">

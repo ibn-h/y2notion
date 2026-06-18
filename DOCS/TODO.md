@@ -9,7 +9,7 @@
 ## In Progress
 
 - [x]Add functionality to copy button
-- []Add an popup for handling errors
+- [x]Add an popup for handling errors
 - []Add a load UI state for when video is getting summarized
 
 ## Backlog
