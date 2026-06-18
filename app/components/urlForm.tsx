@@ -28,13 +28,16 @@ function URLForm({ onSummary }: Props) {
   };
 
   return (
-    <div>
-      <form action="submit" className="card p-6">
-        <div className="mb-3">
+    <div className="w-full">
+      <form
+        action="submit"
+        className="w-full flex items-center justify-center gap-2"
+      >
+        <div className="w-full">
           <input
             type="text"
             placeholder="YouTube video URL..."
-            className="form-control text-xs"
+            className="w-full text-xs input"
             onChange={(e) => setUrl(e.target.value)}
           />
         </div>
@@ -44,7 +47,7 @@ function URLForm({ onSummary }: Props) {
           className="btn btn-primary"
           onClick={(e) => handleSubmit(e)}
         >
-          Submit
+          Summarize
         </button>
       </form>
     </div>

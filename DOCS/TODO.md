@@ -6,10 +6,12 @@
 - Create a sleek modern UI for the homepage. Make sure to improve the UI of the markdown viewer. Also settle on a design system: choose a color scheme, typography and determine the spacing.
 - Add a copy button to the Markdown viewer.
 - Add UI states to the buttons and to the markdown viewer.
+- Add UI for error handling.
 
 ## In Progress
 
-- []Create a design system where you determine the color scheme and typography.
+- [x]Create a design system where you determine the color scheme and typography.
+- []Improve the UI of the homepage
 
 ## Backlog
 

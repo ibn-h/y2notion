@@ -32,7 +32,7 @@ function SaveToNotionButton({ summary }: { summary: string }) {
   };
 
   return (
-    <button className="btn btn-secondary" onClick={handleSave}>
+    <button className="btn btn-accent" onClick={handleSave}>
       Save To Notion
     </button>
   );

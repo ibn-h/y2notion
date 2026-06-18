@@ -49,9 +49,6 @@
   .bg-surface {
     background-color: var(--color-surface);
   }
-  .border-app {
-    border-color: var(--color-border);
-  }
   .text-muted {
     color: var(--color-muted);
   }
@@ -76,24 +73,24 @@
 
 @layer components {
   .card {
-    @apply bg-surface rounded-lg border border-app p-5;
+    @apply bg-surface rounded-lg border p-5;
   }
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer;
   }
   .btn-primary {
-    @apply btn bg-[#2F2F2F] text-white hover:bg-[#1a1a1a];
+    @apply bg-[#2F2F2F] text-white hover:bg-[#1a1a1a];
   }
   .btn-accent {
-    @apply btn bg-accent text-white hover:bg-[#C95C44];
+    @apply bg-accent text-white hover:bg-[#C95C44];
   }
   .btn-ghost {
-    @apply btn bg-transparent text-[#2F2F2F] border border-app hover:bg-[#F7F6F3];
+    @apply bg-transparent text-[#2F2F2F] border hover:bg-[#F7F6F3];
   }
 
   .input {
-    @apply w-full px-3 py-2.5 text-sm bg-surface border border-app rounded-md
+    @apply w-full px-3 py-2.5 text-sm bg-surface border rounded-md
            placeholder:text-[#9B9A97]
            focus:outline-none focus:ring-2 focus:ring-[#2F2F2F] focus:border-transparent
            transition-colors;
@@ -103,12 +100,12 @@
     @apply inline-flex items-center px-2.5 py-0.5 text-xs rounded font-medium;
   }
   .badge-neutral {
-    @apply badge bg-[#F7F6F3] text-[#2F2F2F] border border-[#E9E8E3];
+    @apply bg-[#F7F6F3] text-[#2F2F2F] border border-[#E9E8E3];
   }
   .badge-accent {
-    @apply badge bg-[#FDECEA] text-[#993C1D] border border-[#F0997B];
+    @apply bg-[#FDECEA] text-[#993C1D] border border-[#F0997B];
   }
   .badge-success {
-    @apply badge bg-[#EAF3DE] text-[#3B6D11] border border-[#97C459];
+    @apply bg-[#EAF3DE] text-[#3B6D11] border border-[#97C459];
   }
 }
