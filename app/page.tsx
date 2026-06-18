@@ -3,6 +3,7 @@
 import ReactMarkdown from "react-markdown";
 import URLForm from "./components/urlForm";
 import SaveToNotionButton from "./components/saveToNotionButton";
+import CopyButton from "./components/copyButton";
 import { useState } from "react";
 
 function Home() {
@@ -20,7 +21,7 @@ function Home() {
         <>
           <div className="mt-6 w-full flex items-center justify-start gap-2">
             <SaveToNotionButton summary={summary} />
-            <button className="btn btn-accent">Copy</button>
+            <CopyButton summary={summary} />
           </div>
           <div className="mt-3 card">
             <ReactMarkdown>{summary}</ReactMarkdown>
