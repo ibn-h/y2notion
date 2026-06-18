@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       {
-        error: "Coudln't create Notion page, something went wrong.",
+        error: "Couldn't create Notion page, something went wrong.",
       },
       { status: 500 },
     );
