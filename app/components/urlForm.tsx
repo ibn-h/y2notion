@@ -7,10 +7,13 @@ type Props = {
 };
 
 function URLForm({ onSummary }: Props) {
-  const [url, setUrl] = useState("https://www.youtube.com/watch?v=DHjqpvDnNGE");
+  const [url, setUrl] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.MouseEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
+
+    setLoading(true);
 
     const response = await fetch(
       "http://localhost:3000/api/youtube-to-markdown",
@@ -23,6 +26,8 @@ function URLForm({ onSummary }: Props) {
       },
     );
 
+    setLoading(false);
+
     const { summary } = await response.json();
     onSummary(summary);
   };
@@ -31,6 +36,7 @@ function URLForm({ onSummary }: Props) {
     <div className="w-full">
       <form
         action="submit"
+        onSubmit={handleSubmit}
         className="w-full flex items-center justify-center gap-2"
       >
         <div className="w-full">
@@ -38,16 +44,14 @@ function URLForm({ onSummary }: Props) {
             type="text"
             placeholder="YouTube video URL..."
             className="w-full text-xs input"
+            required
+            autoFocus
             onChange={(e) => setUrl(e.target.value)}
           />
         </div>
 
-        <button
-          type="submit"
-          className="btn btn-primary"
-          onClick={(e) => handleSubmit(e)}
-        >
-          Summarize
+        <button type="submit" className="btn btn-primary">
+          {loading ? "Loading..." : "Summarize"}
         </button>
       </form>
     </div>

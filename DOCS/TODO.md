@@ -8,7 +8,7 @@
 
 ## In Progress
 
-- []Add functionality to copy button
+- [x]Add functionality to copy button
 - []Add an popup for handling errors
 - []Add a load UI state for when video is getting summarized
 
