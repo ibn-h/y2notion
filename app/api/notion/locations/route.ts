@@ -11,8 +11,8 @@ export async function GET() {
   }
 
   try {
-    const { pages, databases } = await getNotionLocations(notionToken!.value);
-    return NextResponse.json({ pages, databases });
+    const { pages, data_sources } = await getNotionLocations(notionToken!.value);
+    return NextResponse.json({ pages, data_sources });
   } catch (error) {
     return NextResponse.json(
       {

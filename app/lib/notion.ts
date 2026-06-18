@@ -1,13 +1,25 @@
-import { BlockObjectRequest, Client } from "@notionhq/client";
+import {
+  BlockObjectRequest,
+  Client,
+  CreatePageParameters,
+} from "@notionhq/client";
 import { markdownToBlocks } from "@tryfabric/martian";
 
-export async function createNotionPage(accessToken: string, content: string) {
+export type ParentLocation =
+  | { type: "page_id"; page_id: string }
+  | { type: "data_source_id"; data_source_id: string };
+
+export async function createNotionPage(
+  accessToken: string,
+  content: string,
+  location: ParentLocation,
+) {
   const notion = new Client({ auth: accessToken });
   const blocks = markdownToBlocks(content) as BlockObjectRequest[];
   const contentTitle = content.split("\n")[0];
 
   await notion.pages.create({
-    parent: { workspace: true },
+    parent: location as CreatePageParameters["parent"],
     properties: {
       title: { title: [{ text: { content: contentTitle } }] },
     },
@@ -25,6 +37,6 @@ export async function getNotionLocations(accessToken: string) {
 
   return {
     pages: pagesResponse.results,
-    databases: databasesResponse.results,
+    data_sources: databasesResponse.results,
   };
 }

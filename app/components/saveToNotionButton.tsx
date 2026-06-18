@@ -1,11 +1,13 @@
 "use client";
 
-import { stringify } from "querystring";
+import { ParentLocation } from "../lib/notion";
 import { useState, useEffect } from "react";
 
 function SaveToNotionButton({ summary }: { summary: string }) {
-  const [locations, setLocations] = useState([]);
+  const [pages, setPages] = useState([]);
+  const [datasource, setDataSources] = useState([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState<ParentLocation>();
 
   useEffect(() => {
     const init = async () => {
@@ -16,17 +18,18 @@ function SaveToNotionButton({ summary }: { summary: string }) {
       setIsAuthenticated(data.isAuthenticated);
 
       if (data.isAuthenticated) {
-        const { pages, databases } = await fetch("/api/notion/locations").then(
-          (res) => res.json(),
-        );
+        const { pages, data_sources } = await fetch(
+          "/api/notion/locations",
+        ).then((res) => res.json());
 
         console.log(
           "Received locations: " +
             JSON.stringify(pages) +
-            JSON.stringify(databases),
+            JSON.stringify(data_sources),
         );
 
-        setLocations(databases);
+        setPages(pages);
+        setDataSources(data_sources);
       }
     };
 
@@ -44,27 +47,46 @@ function SaveToNotionButton({ summary }: { summary: string }) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ content: summary }),
+      body: JSON.stringify({ content: summary, location: selectedLocation }),
     });
+  };
+
+  const handleSelect = (e: React.ChangeEvent) => {
+    const [type, id] = e.target.value.split(":");
+
+    setSelectedLocation({ type, id });
   };
 
   return (
     <div>
-      {locations.length > 0 && (
-        <select className="input" id="">
+      {isAuthenticated && (
+        <select
+          className="input"
+          onChange={(e) =>
+            setSelectedLocation({
+              type: "data_source_id",
+              data_source_id: e.target.value,
+            })
+          }
+        >
           <option value="">Choose a location...</option>
-          {locations.map((location: any) => (
-            <option key={location.id} value={location.id}>
-              {location.properties?.title?.title?.[0]?.plain_text ?? "Untitled"}
-            </option>
-          ))}
+          <optgroup label="Pages">
+            {pages.map((page: any) => (
+              <option key={page.id} value={`page_id:${page.id}`}>
+                {page.properties?.title?.title?.[0]?.plain_text || "Untitled"}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="Data Sources">
+            {datasource.map((ds: any) => (
+              <option key={ds.id} value={`data_source_id:${ds.id}`}>
+                {ds.title?.[0]?.plain_text ?? "Untitled"}
+              </option>
+            ))}
+          </optgroup>
         </select>
       )}
-      <button
-        className="btn btn-accent"
-        onClick={handleSave}
-        disabled={!locations}
-      >
+      <button className="btn btn-accent" onClick={handleSave} disabled={!pages}>
         Save To Notion
       </button>
     </div>
