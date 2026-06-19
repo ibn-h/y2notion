@@ -2,25 +2,31 @@
 
 import { NotionPage, NotionDataSource } from "../lib/notion";
 import { useState, useEffect } from "react";
+import { useUser, useClerk } from "@clerk/nextjs";
 import { toast } from "sonner";
 
 function SaveToNotionButton({ summary }: { summary: string }) {
+  const { openSignIn } = useClerk();
+  const { isSignedIn, user } = useUser();
+
   const [pages, setPages] = useState<NotionPage[]>([]);
   const [dataSources, setDataSources] = useState<NotionDataSource[]>([]);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [notionIsConnected, setNotionIsConnected] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState<
     NotionPage | NotionDataSource
   >();
 
   useEffect(() => {
+    if (!isSignedIn) return;
+
     const init = async () => {
       const data = await fetch("/api/notion/auth-status").then((res) =>
         res.json(),
       );
 
-      setIsAuthenticated(data.isAuthenticated);
+      setNotionIsConnected(data.notionIsConnected);
 
-      if (data.isAuthenticated) {
+      if (data.notionIsConnected) {
         const { pages, dataSources } = await fetch(
           "/api/notion/locations",
         ).then((res) => res.json());
@@ -31,11 +37,16 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     };
 
     init();
-  }, []);
+  }, [isSignedIn]);
 
   const handleSave = async () => {
-    if (!isAuthenticated) {
-      window.location.href = "/api/notion/auth";
+    if (!isSignedIn) {
+      openSignIn({ forceRedirectUrl: "api/notion/auth" });
+      return;
+    }
+
+    if (!notionIsConnected) {
+      location.href = "/api/notion/auth";
       return;
     }
 
@@ -75,9 +86,9 @@ function SaveToNotionButton({ summary }: { summary: string }) {
   };
 
   return (
-    <div>
-      {isAuthenticated && (
-        <select className="input" onChange={handleSelect}>
+    <div className="flex items-center justify-center gap-2">
+      {notionIsConnected && (
+        <select className="input w-50" onChange={handleSelect}>
           <option value="">Choose a location...</option>
           <optgroup label="Pages">
             {pages.map((page) => (
@@ -95,7 +106,11 @@ function SaveToNotionButton({ summary }: { summary: string }) {
           </optgroup>
         </select>
       )}
-      <button className="btn btn-accent" onClick={handleSave} disabled={!pages}>
+      <button
+        className="btn btn-accent w-fit"
+        onClick={handleSave}
+        disabled={!pages}
+      >
         Save To Notion
       </button>
     </div>

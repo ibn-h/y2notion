@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
+import { clerkClient, auth } from "@clerk/nextjs/server";
 
 export async function GET(request: Request) {
+  const { userId } = await auth();
+  if (!userId) return Response.json({ error: "Unauthorized" }, { status: 401 });
+
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
 
@@ -20,14 +24,13 @@ export async function GET(request: Request) {
 
     const { access_token } = await response.json();
 
-    const redirectResponse = NextResponse.redirect(new URL("/", request.url));
-    redirectResponse.cookies.set("notion_token", access_token, {
-      httpOnly: true,
-      path: "/",
+    const client = await clerkClient();
+    await client.users.updateUserMetadata(userId, {
+      privateMetadata: { notionAccessToken: access_token },
     });
 
-    return redirectResponse;
+    return NextResponse.redirect(new URL("/", request.url));
   } catch (error) {
-    NextResponse.json({ error: "Something went wrong" }, { status: 500 });
+    NextResponse.json({ error: "something went wrong" }, { status: 500 });
   }
 }

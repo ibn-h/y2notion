@@ -62,7 +62,7 @@ export async function getNotionLocations(accessToken: string) {
   const pages: NotionPage[] = pagesResponse.results.map((page: any) => {
     const titleProperty = Object.values(page.properties).find(
       (prop: any) => prop.type === "title",
-    );
+    ) as any;
 
     return {
       id: page.id,

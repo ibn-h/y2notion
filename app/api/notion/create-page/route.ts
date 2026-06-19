@@ -1,10 +1,18 @@
 import { createNotionPage, NotionParent } from "@/app/lib/notion";
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 
 export async function POST(request: NextRequest) {
-  const cookieStore = await cookies();
-  const notionToken = cookieStore.get("notion_token");
+  const { userId } = await auth();
+  if (!userId) return Response.json({ error: "Unauthorized" }, { status: 401 });
+
+  const client = await clerkClient();
+  const user = await client.users.getUser(userId);
+  const accessToken = user.privateMetadata.notionAccessToken as string;
+
+  if (!accessToken) {
+    return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+  }
 
   const { content, page_id, data_source_id } = await request.json();
 
@@ -14,17 +22,13 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
 
-  if (!notionToken) {
-    return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
-  }
-
   try {
     const location: NotionParent =
       page_id != null
         ? { type: "page_id", page_id: page_id }
         : { type: "data_source_id", data_source_id: data_source_id };
 
-    await createNotionPage(notionToken!.value, content, location);
+    await createNotionPage(accessToken, content, location);
     return NextResponse.json({ successful: true });
   } catch (error) {
     console.error(error);

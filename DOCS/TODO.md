@@ -10,8 +10,8 @@
 
 ## In Progress
 
-- [x] Give user the option to choose where the Notion page summary should get saved before creating it.
 - [] Create an authentication system.
+  - []Save the Notion access_token to Clerk as metadata instead of cookies.
 
 ## Bugs
 
@@ -31,3 +31,4 @@
 - [x]Add functionality to copy button
 - [x]Add an popup for handling errors
 - [x]Add a load UI state for when video is getting summarized
+- [x] Give user the option to choose where the Notion page summary should get saved before creating it.

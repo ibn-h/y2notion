@@ -25,7 +25,7 @@ function Home() {
 
       {summary && (
         <>
-          <div className="mt-6 md:mt-10 w-full flex items-center justify-start gap-2">
+          <div className="mt-6 md:mt-10 w-full flex items-center justify-start gap-4">
             <SaveToNotionButton summary={summary} />
             <CopyButton summary={summary} />
           </div>
