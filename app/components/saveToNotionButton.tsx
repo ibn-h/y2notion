@@ -82,7 +82,7 @@ function SaveToNotionButton({ summary }: { summary: string }) {
           <optgroup label="Pages">
             {pages.map((page) => (
               <option key={page.id} value={"p:" + page.id}>
-                {page.id}
+                {page.title}
               </option>
             ))}
           </optgroup>

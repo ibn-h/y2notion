@@ -54,11 +54,22 @@ export async function getNotionLocations(accessToken: string) {
     notion.search({ filter: { property: "object", value: "data_source" } }),
   ]);
 
-  const pages: NotionPage[] = pagesResponse.results.map((page: any) => ({
-    id: page.id,
-    object: "page",
-    title: page.properties?.title?.title?.[0]?.plain_text ?? "Untitled",
-  }));
+  console.log(
+    "page object:",
+    JSON.stringify(pagesResponse.results[0], null, 2),
+  );
+
+  const pages: NotionPage[] = pagesResponse.results.map((page: any) => {
+    const titleProperty = Object.values(page.properties).find(
+      (prop: any) => prop.type === "title",
+    );
+
+    return {
+      id: page.id,
+      object: "page",
+      title: titleProperty?.title?.[0]?.text.content ?? "Untitled",
+    };
+  });
 
   const dataSources: NotionDataSource[] = dataSourcesResponse.results.map(
     (ds: any) => ({
