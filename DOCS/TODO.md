@@ -2,16 +2,16 @@
 
 ## Not Started
 
-- Make the Notion pages get saved to the location of the user's choice.
 - Add a limit to the amount of requests a user can do per day. Also add a premium tier which will allow users to do unlimited amount of requests.
 - Add Cloudflare Turnstile for verifying API uses.
-- Add an authentication system and implement the premium tier for a certain price per month.
+- Implement the premium tier for a certain price per month.
 - Add important sections and pages to your website and make it actually look like a modern SaaS tool. Add the following: header, footer, Terms and conditions page, privacy policy, contact section and account dashboard.
+- Add summary caching so users can still access their summary after a refresh. (Requires Database setup)
 
 ## In Progress
 
-- [] Create an authentication system.
-  - []Save the Notion access_token to Clerk as metadata instead of cookies.
+- []Add caching with local storage and a database.
+  - []Setup database with Supabase
 
 ## Bugs
 
@@ -32,3 +32,5 @@
 - [x]Add an popup for handling errors
 - [x]Add a load UI state for when video is getting summarized
 - [x] Give user the option to choose where the Notion page summary should get saved before creating it.
+- [x] Create an authentication system.
+  - [x]Save the Notion access_token to Clerk as metadata instead of cookies.
