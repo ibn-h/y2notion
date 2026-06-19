@@ -1,4 +1,4 @@
-import { createNotionPage, ParentLocation } from "@/app/lib/notion";
+import { createNotionPage, NotionParent } from "@/app/lib/notion";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -13,9 +13,9 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const location: ParentLocation =
+    const location: NotionParent =
       page_id != null
-        ? { type: "page _id", page_id: page_id }
+        ? { type: "page_id", page_id: page_id }
         : { type: "data_source_id", data_source_id: data_source_id };
 
     await createNotionPage(notionToken!.value, content, location);

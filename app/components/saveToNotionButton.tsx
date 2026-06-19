@@ -1,13 +1,15 @@
 "use client";
 
-import { ParentLocation } from "../lib/notion";
+import { NotionPage, NotionDataSource } from "../lib/notion";
 import { useState, useEffect } from "react";
 
 function SaveToNotionButton({ summary }: { summary: string }) {
-  const [pages, setPages] = useState([]);
-  const [datasource, setDataSources] = useState([]);
+  const [pages, setPages] = useState<NotionPage[]>([]);
+  const [dataSources, setDataSources] = useState<NotionDataSource[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState<ParentLocation>();
+  const [selectedLocation, setSelectedLocation] = useState<
+    NotionPage | NotionDataSource
+  >();
 
   useEffect(() => {
     const init = async () => {
@@ -18,18 +20,18 @@ function SaveToNotionButton({ summary }: { summary: string }) {
       setIsAuthenticated(data.isAuthenticated);
 
       if (data.isAuthenticated) {
-        const { pages, data_sources } = await fetch(
+        const { pages, dataSources } = await fetch(
           "/api/notion/locations",
         ).then((res) => res.json());
 
         console.log(
           "Received locations: " +
             JSON.stringify(pages) +
-            JSON.stringify(data_sources),
+            JSON.stringify(dataSources),
         );
 
         setPages(pages);
-        setDataSources(data_sources);
+        setDataSources(dataSources);
       }
     };
 
@@ -51,36 +53,33 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     });
   };
 
-  const handleSelect = (e: React.ChangeEvent) => {
+  const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const [type, id] = e.target.value.split(":");
 
-    setSelectedLocation({ type, id });
+    const location =
+      type == "p"
+        ? pages.find((p) => p.id == id)
+        : dataSources.find((ds) => ds.id == id);
+
+    setSelectedLocation(location);
   };
 
   return (
     <div>
       {isAuthenticated && (
-        <select
-          className="input"
-          onChange={(e) =>
-            setSelectedLocation({
-              type: "data_source_id",
-              data_source_id: e.target.value,
-            })
-          }
-        >
+        <select className="input" onChange={handleSelect}>
           <option value="">Choose a location...</option>
           <optgroup label="Pages">
-            {pages.map((page: any) => (
-              <option key={page.id} value={`page_id:${page.id}`}>
-                {page.properties?.title?.title?.[0]?.plain_text || "Untitled"}
+            {pages.map((page) => (
+              <option key={page.id} value={"p:" + page.id}>
+                {page.id}
               </option>
             ))}
           </optgroup>
           <optgroup label="Data Sources">
-            {datasource.map((ds: any) => (
-              <option key={ds.id} value={`data_source_id:${ds.id}`}>
-                {ds.title?.[0]?.plain_text ?? "Untitled"}
+            {dataSources.map((ds) => (
+              <option key={ds.id} value={"ds" + ds.id}>
+                {ds.title}
               </option>
             ))}
           </optgroup>
