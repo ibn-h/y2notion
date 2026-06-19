@@ -10,7 +10,7 @@
 
 ## In Progress
 
-- [] Give user the option to choose where the Notion page summary should get saved before creating it.
+- [x] Give user the option to choose where the Notion page summary should get saved before creating it.
 - [] Create an authentication system.
 
 ## Bugs

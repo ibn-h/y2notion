@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import {
   BlockObjectRequest,
   Client,
@@ -13,7 +15,7 @@ export type NotionPage = {
 
 export type NotionDataSource = {
   id: string;
-  object: "database";
+  object: "data_source";
   title: string;
 };
 
@@ -30,8 +32,13 @@ export async function createNotionPage(
   const blocks = markdownToBlocks(content) as BlockObjectRequest[];
   const contentTitle = content.split("\n")[0];
 
+  const parent: NotionParent =
+    location.type === "page_id"
+      ? { type: "page_id", page_id: location.page_id }
+      : { type: "data_source_id", data_source_id: location.data_source_id };
+
   await notion.pages.create({
-    parent: location as CreatePageParameters["parent"],
+    parent: parent,
     properties: {
       title: { title: [{ text: { content: contentTitle } }] },
     },
@@ -47,13 +54,13 @@ export async function getNotionLocations(accessToken: string) {
     notion.search({ filter: { property: "object", value: "data_source" } }),
   ]);
 
-  const pages: NotionPage = pagesResponse.results.map((page: any) => ({
+  const pages: NotionPage[] = pagesResponse.results.map((page: any) => ({
     id: page.id,
     object: "page",
     title: page.properties?.title?.title?.[0]?.plain_text ?? "Untitled",
   }));
 
-  const dataSources: NotionPage = dataSourcesResponse.results.map(
+  const dataSources: NotionDataSource[] = dataSourcesResponse.results.map(
     (ds: any) => ({
       id: ds.id,
       object: "data_source",

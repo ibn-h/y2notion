@@ -2,6 +2,7 @@
 
 import { NotionPage, NotionDataSource } from "../lib/notion";
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 
 function SaveToNotionButton({ summary }: { summary: string }) {
   const [pages, setPages] = useState<NotionPage[]>([]);
@@ -24,12 +25,6 @@ function SaveToNotionButton({ summary }: { summary: string }) {
           "/api/notion/locations",
         ).then((res) => res.json());
 
-        console.log(
-          "Received locations: " +
-            JSON.stringify(pages) +
-            JSON.stringify(dataSources),
-        );
-
         setPages(pages);
         setDataSources(dataSources);
       }
@@ -44,13 +39,28 @@ function SaveToNotionButton({ summary }: { summary: string }) {
       return;
     }
 
-    await fetch("/api/notion/create-page", {
+    if (selectedLocation == null) {
+      toast.error("You need to select a location first.");
+      return;
+    }
+
+    const page_id =
+      selectedLocation?.object == "page" ? selectedLocation.id : null;
+    const data_source_id =
+      selectedLocation?.object == "data_source" ? selectedLocation.id : null;
+
+    const response = await fetch("/api/notion/create-page", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ content: summary, location: selectedLocation }),
+      body: JSON.stringify({ content: summary, page_id, data_source_id }),
     });
+
+    const { successful } = await response.json();
+
+    if (successful)
+      toast.success(`Notion page has been saved to ${selectedLocation?.title}`);
   };
 
   const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -78,7 +88,7 @@ function SaveToNotionButton({ summary }: { summary: string }) {
           </optgroup>
           <optgroup label="Data Sources">
             {dataSources.map((ds) => (
-              <option key={ds.id} value={"ds" + ds.id}>
+              <option key={ds.id} value={"ds:" + ds.id}>
                 {ds.title}
               </option>
             ))}

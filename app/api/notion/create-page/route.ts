@@ -8,8 +8,14 @@ export async function POST(request: NextRequest) {
 
   const { content, page_id, data_source_id } = await request.json();
 
+  if (!page_id && !data_source_id)
+    return NextResponse.json(
+      { error: "page_id or data_source_id is required" },
+      { status: 400 },
+    );
+
   if (!notionToken) {
-    NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+    return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
   try {
@@ -19,11 +25,13 @@ export async function POST(request: NextRequest) {
         : { type: "data_source_id", data_source_id: data_source_id };
 
     await createNotionPage(notionToken!.value, content, location);
-    return NextResponse.json({ msg: "ok" });
+    return NextResponse.json({ successful: true });
   } catch (error) {
+    console.error(error);
+
     return NextResponse.json(
       {
-        error: "Couldn't create Notion page, something went wrong.",
+        error: "couldn't create Notion page, something went wrong",
       },
       { status: 500 },
     );
