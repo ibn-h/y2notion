@@ -48,7 +48,7 @@ function URLForm({ onSummary }: Props) {
 
       const { success } = await saveResponse.json();
 
-      window.history.pushState({}, "", `?v=${videoId}`);
+      window.history.pushState({}, "", `summary?v=${videoId}`);
 
       toast.success("Successfully generated summary.");
     } catch (error) {

@@ -6,10 +6,35 @@ import CopyButton from "./components/copyButton";
 import MarkdownPreview from "./components/markdownPreview";
 
 import { Toaster } from "sonner";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 
 function Home() {
+  const searchParams = useSearchParams();
   const [summary, setSummary] = useState("");
+
+  useEffect(() => {
+    const videoId = searchParams.get("v");
+    if (!videoId) return;
+
+    const loadSummary = async () => {
+      const cached = localStorage.getItem(`summary:${videoId}`);
+      if (cached) {
+        setSummary(cached);
+        return;
+      }
+
+      const response = await fetch(`/api/summary?v=${videoId}`);
+      const { summary } = await response.json();
+
+      if (summary) {
+        setSummary(summary);
+        localStorage.setItem(`summary:${videoId}`, summary);
+      }
+    };
+
+    loadSummary();
+  }, []);
 
   return (
     <div className="p-6 flex flex-col items-center justify-center max-w-100 mx-auto md:max-w-2xl">

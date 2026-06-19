@@ -1,10 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import {
-  BlockObjectRequest,
-  Client,
-  CreatePageParameters,
-} from "@notionhq/client";
+import { BlockObjectRequest, Client } from "@notionhq/client";
 import { markdownToBlocks } from "@tryfabric/martian";
 
 export type NotionPage = {
@@ -53,11 +49,6 @@ export async function getNotionLocations(accessToken: string) {
     notion.search({ filter: { property: "object", value: "page" } }),
     notion.search({ filter: { property: "object", value: "data_source" } }),
   ]);
-
-  console.log(
-    "page object:",
-    JSON.stringify(pagesResponse.results[0], null, 2),
-  );
 
   const pages: NotionPage[] = pagesResponse.results.map((page: any) => {
     const titleProperty = Object.values(page.properties).find(
