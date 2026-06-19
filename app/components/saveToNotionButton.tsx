@@ -16,6 +16,8 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     NotionPage | NotionDataSource
   >();
 
+  const [savingToNotion, setSavingToNotion] = useState(false);
+
   useEffect(() => {
     if (!isSignedIn) return;
 
@@ -60,6 +62,8 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     const data_source_id =
       selectedLocation?.object == "data_source" ? selectedLocation.id : null;
 
+    setSavingToNotion(true);
+
     const response = await fetch("/api/notion/create-page", {
       method: "POST",
       headers: {
@@ -72,6 +76,8 @@ function SaveToNotionButton({ summary }: { summary: string }) {
 
     if (successful)
       toast.success(`Notion page has been saved to ${selectedLocation?.title}`);
+
+    setSavingToNotion(false);
   };
 
   const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -111,7 +117,7 @@ function SaveToNotionButton({ summary }: { summary: string }) {
         onClick={handleSave}
         disabled={!pages}
       >
-        Save To Notion
+        {savingToNotion ? "Saving..." : "Save to Notion"}
       </button>
     </div>
   );
