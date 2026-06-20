@@ -29,7 +29,10 @@ export async function POST(request: Request) {
     if (userId) {
       const client = await clerkClient();
       await client.users.updateUserMetadata(userId, {
-        privateMetadata: { isPro: true },
+        privateMetadata: {
+          isPro: true,
+          stripeCustomerId: session.customer as string,
+        },
       });
     }
   }

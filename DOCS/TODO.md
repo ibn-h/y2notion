@@ -7,7 +7,7 @@
 ## In Progress
 
 - [x]Add a limit of 10 for the amount of summaries you can generate
-- []Connect Stripe and create the premium tier product that allow for more then 10 requests
+- [x]Connect Stripe and create the premium tier product that allow for more then 10 requests
   - []Add account dashboard where you can manage your tier
 - []Implement Cloudflare Turnstile for verifying API usage
 - []Design homepage and make it look like a real SaaS

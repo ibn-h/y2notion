@@ -10,6 +10,7 @@ import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 
 import "./globals.css";
+import Link from "next/link";
 
 const inter = Inter({
   variable: "--font-inter-sans",
@@ -42,6 +43,9 @@ export default function RootLayout({
               </SignUpButton>
             </Show>
             <Show when="signed-in">
+              <Link href="/dashboard" className="">
+                Dashboard
+              </Link>
               <UserButton />
             </Show>
           </header>
