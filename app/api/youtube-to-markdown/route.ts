@@ -6,6 +6,9 @@ import { proRatelimit, freeRatelimit } from "@/app/lib/ratelimit";
 
 export async function POST(request: Request) {
   const { userId } = await auth();
+  const identifier =
+    userId ?? request.headers.get("x-forwarded-for") ?? "anonymous";
+
   let isPro = false;
 
   if (userId) {
@@ -16,7 +19,7 @@ export async function POST(request: Request) {
   }
 
   const { success } = await (isPro ? proRatelimit : freeRatelimit).limit(
-    userId!,
+    identifier,
   );
 
   if (!success) {
