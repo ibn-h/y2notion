@@ -20,44 +20,67 @@ function URLForm({ onSummary }: Props) {
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
-
     setLoading(true);
 
     try {
-      const response = await fetch("/api/youtube-to-markdown", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ url }),
-      });
+      let summary: string;
 
-      if (!response.ok) throw new Error();
-      const { summary } = await response.json();
-      onSummary(summary);
+      try {
+        const response = await fetch("/api/youtube-to-markdown", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ url }),
+        });
 
-      const videoId = extractVideoUrl(url);
+        if (response.status == 429) {
+          toast.error("You have reached your daily limit, try again tomorrow.");
+          // Prompt user to buy premium tier if he hasn't yet
+          return;
+        }
 
-      localStorage.setItem(`summary:${videoId}`, summary);
+        if (!response.ok) throw new Error();
 
-      const saveResponse = await fetch("/api/summary", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ videoId, summary }),
-      });
+        summary = (await response.json()).summary;
+        onSummary(summary);
 
-      const { success } = await saveResponse.json();
+        toast.success("Successfully generated summary.");
+      } catch (error) {
+        toast.error(
+          "Something went wrong while trying to generate summary, try again later.",
+        );
 
-      window.history.pushState({}, "", `summary?v=${videoId}`);
+        return;
+      }
 
-      toast.success("Successfully generated summary.");
-    } catch (error) {
-      toast.error(
-        "Something went wrong while trying to generate summary, try again later.",
-      );
+      try {
+        const videoId = extractVideoUrl(url);
+
+        localStorage.setItem(`summary:${videoId}`, summary);
+
+        const saveResponse = await fetch("/api/summary", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ videoId, summary }),
+        });
+
+        const { success } = await saveResponse.json();
+        window.history.pushState({}, "", `summary?v=${videoId}`);
+
+        if (success) {
+          toast.success("Successfully saved summary.");
+        } else {
+          toast.error("Something went wrong while trying to save summary.");
+        }
+      } catch (error) {
+        toast.error(
+          "Something went wrong while trying to generate summary, try again later.",
+        );
+      }
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (

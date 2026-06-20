@@ -20,6 +20,10 @@
 - Markdown previewer gets to big on smaller screens.
 - Users needs to be able to add more locations if he has 1 or none possible options to save a Notion page.
 
+## Ideas
+
+- Don't summarize a URL when there is already a summary available in the database
+
 ## Done
 
 - [x]Make youtube-to-markdown route
