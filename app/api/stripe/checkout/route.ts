@@ -8,13 +8,18 @@ export async function POST() {
   const { userId } = await auth();
   if (!userId) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
-  const session = await stripe.checkout.sessions.create({
-    mode: "subscription",
-    line_items: [{ price: "prod_Ujpj1KDjEGp4hK", quantity: 1 }],
-    success_url: "http://localhost:3000/?success=true",
-    cancel_url: "http://localhost:3000/",
-    metadata: { userId },
-  });
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      line_items: [{ price: "price_1TkM43DtkKtMxrcDQqXgpHWy", quantity: 1 }],
+      success_url: "http://localhost:3000/?success=true",
+      cancel_url: "http://localhost:3000/",
+      metadata: { userId },
+    });
 
-  return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url: session.url });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: "checkout failed" }, { status: 500 });
+  }
 }
