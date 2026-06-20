@@ -1,19 +1,25 @@
 import { getNotionLocations } from "@/app/lib/notion";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const notionToken = cookieStore.get("notion_token");
+  const { userId } = await auth();
+  if (!userId) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
-  if (!notionToken) {
+  const client = await clerkClient();
+  const user = await client.users.getUser(userId);
+  const accessToken = user.privateMetadata.notionAccessToken as string;
+
+  if (!accessToken) {
     NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
   try {
-    const { pages, dataSources } = await getNotionLocations(notionToken!.value);
+    const { pages, dataSources } = await getNotionLocations(accessToken);
     return NextResponse.json({ pages, dataSources });
   } catch (error) {
+    console.error(error);
+
     return NextResponse.json(
       {
         error: "Couldn't get Notion locations, something went wrong.",

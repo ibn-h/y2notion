@@ -2,20 +2,23 @@
 
 ## Not Started
 
-- Add a limit to the amount of requests a user can do per day. Also add a premium tier which will allow users to do unlimited amount of requests.
-- Add Cloudflare Turnstile for verifying API uses.
-- Implement the premium tier for a certain price per month.
-- Add important sections and pages to your website and make it actually look like a modern SaaS tool. Add the following: header, footer, Terms and conditions page, privacy policy, contact section and account dashboard.
-- Add summary caching so users can still access their summary after a refresh. (Requires Database setup)
+
 
 ## In Progress
 
-- []Add caching with local storage and a database.
-  - []Setup database with Supabase
+- []Add a limit of 10 for the amount of summaries you can generate
+- []Connect Stripe and create the premium tier product that allow for more then 10 requests
+  - []Add account dashboard where you can manage your tier
+- []Implement Cloudflare Turnstile for verifying API usage
+- []Design homepage and make it look like a real SaaS
+  - []Add new components: header, footer
+  - []Write copy for the homepage
+  - []Add new pages: TAC, privacy, contact
 
 ## Bugs
 
 - Markdown previewer gets to big on smaller screens.
+- Users needs to be able to add more locations if he has 1 or none possible options to save a Notion page.
 
 ## Done
 
@@ -34,3 +37,5 @@
 - [x] Give user the option to choose where the Notion page summary should get saved before creating it.
 - [x] Create an authentication system.
   - [x]Save the Notion access_token to Clerk as metadata instead of cookies.
+- [x]Add caching with local storage and a database.
+  - [x]Setup database with Supabase

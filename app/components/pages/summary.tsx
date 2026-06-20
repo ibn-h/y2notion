@@ -5,11 +5,10 @@ import SaveToNotionButton from "../saveToNotionButton";
 import CopyButton from "../copyButton";
 import MarkdownPreview from "../markdownPreview";
 
-import { Toaster } from "sonner";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 
-function Home() {
+function SummaryPage() {
   const searchParams = useSearchParams();
   const [summary, setSummary] = useState("");
 
@@ -34,12 +33,10 @@ function Home() {
     };
 
     loadSummary();
-  }, []);
+  }, [searchParams]);
 
   return (
     <div className="p-6 flex flex-col items-center justify-center max-w-100 mx-auto md:max-w-2xl">
-      <Toaster />
-
       <div className="flex items-center justify-center flex-col max-w-100">
         <h1 className="mb-3">YouTube to Notion</h1>
         <p className="text-center text-sm mb-6">
@@ -63,4 +60,4 @@ function Home() {
   );
 }
 
-export default Home;
+export default SummaryPage;
