@@ -1,3 +1,6 @@
+import { FiGithub, FiMail } from "react-icons/fi";
+import { FaXTwitter } from "react-icons/fa6";
+
 function Footer() {
   return (
     <footer className="border-t border-app bg-surface">
@@ -24,13 +27,35 @@ function Footer() {
           >
             Privacy Policy
           </a>
+        </nav>
+
+        <div className="flex items-center gap-4">
           <a
-            href="/contact"
+            href="https://github.com/ibn-h"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
             className="text-muted hover:text-accent transition-colors"
           >
-            Contact
+            <FiGithub size={18} />
           </a>
-        </nav>
+          <a
+            href="https://x.com/IbnH360123"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            className="text-muted hover:text-accent transition-colors"
+          >
+            <FaXTwitter size={18} />
+          </a>
+          <a
+            href="mailto:y2notion-support@gmail.com"
+            aria-label="Email"
+            className="text-muted hover:text-accent transition-colors"
+          >
+            <FiMail size={18} />
+          </a>
+        </div>
       </div>
     </footer>
   );

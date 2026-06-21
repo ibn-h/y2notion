@@ -2,8 +2,8 @@
 
 ## Not Started
 
-- []Create privacy policy page
-- []Create contact page
+- [x]Create privacy policy page
+- [x]Add contact section to footer
 - []Refactor dashboard UI
   
 ## In Progress

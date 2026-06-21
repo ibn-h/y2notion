@@ -128,7 +128,7 @@ These Terms are governed by the laws of Belgium, without regard to conflict-of-l
 
 If you have questions about these Terms, please contact us at:
 
-**Email:** [your-email@yourdomain.com]
+**Email:** [y2notion-support@gmail.com]
 
 ---
 
