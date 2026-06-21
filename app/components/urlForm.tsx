@@ -92,28 +92,27 @@ function URLForm({ onSummary }: Props) {
         onSubmit={handleSubmit}
         className="w-full flex items-center justify-center gap-2"
       >
-        <div className="w-full">
-          <input
-            type="text"
-            placeholder="YouTube video URL..."
-            className="w-full text-xs input"
-            required
-            autoFocus
-            onChange={(e) => setUrl(e.target.value)}
-          />
-
-          {!token && (
-            <Turnstile
-              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-              onSuccess={(token) => setToken(token)}
-            />
-          )}
-        </div>
+        <input
+          type="text"
+          placeholder="YouTube video URL..."
+          className="w-sm text-base input"
+          required
+          autoFocus
+          onChange={(e) => setUrl(e.target.value)}
+        />
 
         <button type="submit" className="btn btn-primary">
           {loading ? "Loading..." : "Summarize"}
         </button>
       </form>
+
+      {!token && (
+        <Turnstile
+          className="mt-3"
+          siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+          onSuccess={(token) => setToken(token)}
+        />
+      )}
     </div>
   );
 }

@@ -1,0 +1,36 @@
+// components/header.tsx
+"use client";
+
+import Link from "next/link";
+import { SignInButton, SignUpButton, UserButton, Show } from "@clerk/nextjs";
+
+function Header() {
+  return (
+    <header className="flex justify-end items-center px-8 py-4 gap-4 h-16 bg-white">
+      <Show when="signed-out">
+        <SignInButton>
+          <button className="btn btn-ghost">Sign In</button>
+        </SignInButton>
+        <SignUpButton>
+          <button className="btn btn-accent">Sign Up</button>
+        </SignUpButton>
+      </Show>
+      <Show when="signed-in">
+        <div className="grid grid-cols-3 items-center w-full">
+          <div className="flex items-center gap-3">
+            <Link href="/">Home</Link>
+            <Link href="/dashboard">Dashboard</Link>
+          </div>
+
+          <h2 className="text-center">YouTubeToNotion.com</h2>
+
+          <div className="flex justify-end">
+            <UserButton />
+          </div>
+        </div>
+      </Show>
+    </header>
+  );
+}
+
+export default Header;

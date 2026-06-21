@@ -1,16 +1,10 @@
-import {
-  ClerkProvider,
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
-
+import Footer from "./components/footer";
+import Header from "./components/header";
 import "./globals.css";
-import Link from "next/link";
 
 const inter = Inter({
   variable: "--font-inter-sans",
@@ -33,23 +27,9 @@ export default function RootLayout({
         <Toaster />
 
         <ClerkProvider>
-          <header className="flex justify-end items-center p-4 gap-4 h-16">
-            <Show when="signed-out">
-              <SignInButton>
-                <button className="btn btn-ghost">Sign In</button>
-              </SignInButton>
-              <SignUpButton>
-                <button className="btn btn-accent">Sign Up</button>
-              </SignUpButton>
-            </Show>
-            <Show when="signed-in">
-              <Link href="/dashboard" className="">
-                Dashboard
-              </Link>
-              <UserButton />
-            </Show>
-          </header>
+          <Header />
           {children}
+          <Footer />
         </ClerkProvider>
       </body>
     </html>

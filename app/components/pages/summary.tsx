@@ -36,26 +36,50 @@ function SummaryPage() {
   }, [searchParams]);
 
   return (
-    <div className="p-6 flex flex-col items-center justify-center max-w-100 mx-auto md:max-w-2xl">
-      <div className="flex items-center justify-center flex-col max-w-100">
-        <h1 className="mb-3">YouTube to Notion</h1>
-        <p className="text-center text-sm mb-6">
-          Convert YouTube videos to a clean summary in Markdown.
-        </p>
-        <URLForm onSummary={setSummary} />
-      </div>
+    <div className="min-h-screen bg-app">
+      <div className="px-6 py-16 md:py-24 max-w-2xl mx-auto">
+        <div className="flex flex-col items-center text-center bg-surface">
+          <span className="badge badge-neutral mb-5">
+            100% free, no sign-up required
+          </span>
 
-      {summary && (
-        <>
-          <div className="mt-6 md:mt-10 w-full flex items-center justify-start gap-2">
-            <SaveToNotionButton summary={summary} />
-            <CopyButton summary={summary} />
+          <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-[#2F2F2F]">
+            YouTube to Notion
+          </h1>
+
+          <p className="mt-4 max-w-md text-[15px] text-muted leading-relaxed">
+            Paste a link, get a clean Markdown summary, and save it straight to
+            your Notion workspace.
+          </p>
+
+          <div className="mt-8 w-full max-w-md">
+            <URLForm onSummary={setSummary} />
           </div>
-          <div className="mt-3 card">
-            <MarkdownPreview content={summary} />
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <span className="badge badge-neutral">Any language</span>
+            <span className="badge badge-neutral">Markdown output</span>
+            <span className="badge badge-accent">Saves to Notion</span>
           </div>
-        </>
-      )}
+        </div>
+
+        {/* Result */}
+        {summary && (
+          <div className="mt-12 md:mt-16">
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-label">Summary</p>
+              <div className="flex items-center gap-2">
+                <CopyButton summary={summary} />
+                <SaveToNotionButton summary={summary} />
+              </div>
+            </div>
+
+            <div className="card">
+              <MarkdownPreview content={summary} />
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

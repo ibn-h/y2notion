@@ -2,8 +2,6 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Colors */
-  --color-bg: #f7f6f3;
   --color-surface: #ffffff;
   --color-border: #e9e8e3;
   --color-text: #2f2f2f;
@@ -11,26 +9,20 @@
   --color-accent: #e16f56;
   --color-accent-hover: #c95c44;
 
-  /* Typography */
   --font-sans: var(--font-inter), sans-serif;
   --font-serif: "Georgia", serif;
 }
 
 @layer base {
   body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: white;
+    color: black;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1 {
-    font-size: 30px;
-    font-weight: 500;
-    line-height: 1.2;
-  }
   h2 {
     font-size: 22px;
     font-weight: 500;

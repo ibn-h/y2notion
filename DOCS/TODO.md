@@ -2,6 +2,8 @@
 
 ## Not Started
 
+- Redesign Cloudflare Turnstile component so it covers the whole page, because currently it ruins the UI.
+
 
 
 ## In Progress
