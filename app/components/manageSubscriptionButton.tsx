@@ -1,11 +1,23 @@
 "use client";
 
+import { toast } from "sonner";
+
 export function ManageSubscriptionButton() {
   const handleManage = async () => {
-    const { url } = await fetch("/api/stripe/portal", { method: "POST" }).then(
-      (r) => r.json(),
-    );
-    window.location.href = url;
+    try {
+      const response = await fetch("/api/stripe/portal", {
+        method: "POST",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) throw new Error();
+
+      window.location.href = data.url;
+    } catch (error) {
+      console.error(error);
+      toast.error("Something went wrong while trying to open stripe portal.");
+    }
   };
 
   return (

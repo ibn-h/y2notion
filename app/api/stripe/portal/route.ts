@@ -25,5 +25,7 @@ export async function POST() {
     return_url: "http://localhost:3000/dashboard",
   });
 
+  console.log(session)
+
   return NextResponse.json({ url: session.url });
 }
