@@ -9,7 +9,7 @@
 ## In Progress
 
 - [x]Create Cloudflare turnstile overlay page
-- []Create an option to add more locations to 'save to Notion button' (20m)
+- [x]Create an option to add more locations to 'save to Notion button' (20m)
   
 ## Bugs
 

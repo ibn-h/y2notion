@@ -1,5 +1,3 @@
-"use client";
-
 import { NotionPage, NotionDataSource } from "../lib/notion";
 import { useState, useEffect } from "react";
 import { useUser, useClerk } from "@clerk/nextjs";
@@ -81,6 +79,11 @@ function SaveToNotionButton({ summary }: { summary: string }) {
   };
 
   const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    if (e.target.value === "__add_more__") {
+      window.location.href = "/api/notion/auth";
+      return;
+    }
+
     const [type, id] = e.target.value.split(":");
 
     const location =
@@ -92,7 +95,7 @@ function SaveToNotionButton({ summary }: { summary: string }) {
   };
 
   return (
-    <div className="flex items-center justify-center gap-2">
+    <div className="flex items-stretch justify-center gap-2">
       {notionIsConnected && (
         <select className="input w-50" onChange={handleSelect}>
           <option value="">Choose a location...</option>
@@ -110,6 +113,8 @@ function SaveToNotionButton({ summary }: { summary: string }) {
               </option>
             ))}
           </optgroup>
+
+          <option value="__add_more__">+ Add more locations...</option>
         </select>
       )}
       <button

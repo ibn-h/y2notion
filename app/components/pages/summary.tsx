@@ -65,9 +65,8 @@ function SummaryPage() {
           </div>
         </div>
 
-        {/* Result */}
         {summary && (
-            <div className="mt-16 md:mt-20">
+          <div className="mt-16 md:mt-20">
             <div className="flex items-center justify-between mb-3">
               <p className="text-label">Summary</p>
               <div className="flex items-stretch gap-2">
