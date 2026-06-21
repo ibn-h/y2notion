@@ -1,5 +1,6 @@
 "use client";
 
+import { Turnstile } from "@marsidev/react-turnstile";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -9,6 +10,7 @@ type Props = {
 
 function URLForm({ onSummary }: Props) {
   const [url, setUrl] = useState("");
+  const [token, setToken] = useState("");
   const [loading, setLoading] = useState(false);
 
   const extractVideoUrl = (url: string): string | null => {
@@ -31,12 +33,12 @@ function URLForm({ onSummary }: Props) {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ url }),
+          body: JSON.stringify({ url, token }),
         });
 
         if (response.status == 429) {
           toast.error("You have reached your daily limit, try again tomorrow.");
-          // Prompt user to buy premium tier if he hasn't yet
+          //TODO: Prompt user to buy premium tier if he hasn't yet
           return;
         }
 
@@ -99,6 +101,13 @@ function URLForm({ onSummary }: Props) {
             autoFocus
             onChange={(e) => setUrl(e.target.value)}
           />
+
+          {!token && (
+            <Turnstile
+              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+              onSuccess={(token) => setToken(token)}
+            />
+          )}
         </div>
 
         <button type="submit" className="btn btn-primary">

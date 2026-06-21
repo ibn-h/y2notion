@@ -3,8 +3,18 @@ import { getTranscript } from "@/app/lib/transcript";
 import { summarizeToMd } from "@/app/lib/groq";
 import { clerkClient, auth } from "@clerk/nextjs/server";
 import { proRatelimit, freeRatelimit } from "@/app/lib/ratelimit";
+import { verifyTurnstile } from "@/app/lib/turnstile";
 
 export async function POST(request: Request) {
+  const { url, token } = await request.json();
+
+  const isVerified = await verifyTurnstile(token);
+
+  if (!isVerified) {
+    console.error(isVerified);
+    return NextResponse.json({ error: "verification failed" });
+  }
+
   const { userId } = await auth();
   const identifier =
     userId ?? request.headers.get("x-forwarded-for") ?? "anonymous";
@@ -26,10 +36,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "Daily limit reached" }, { status: 429 });
   }
 
-  const body = await request.json();
-
   try {
-    const transcript = await getTranscript(body.url);
+    const transcript = await getTranscript(url);
     const summary = await summarizeToMd(transcript);
 
     return NextResponse.json({ summary });
@@ -37,7 +45,7 @@ export async function POST(request: Request) {
     console.error(error);
 
     return NextResponse.json(
-      { error: "Failed to convert video" },
+      { error: "failed to convert video" },
       { status: 500 },
     );
   }
