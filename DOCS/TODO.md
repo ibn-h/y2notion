@@ -2,17 +2,15 @@
 
 ## Not Started
 
-- []Create Cloudflare turnstile overlay page
-- []Make changes to header
+- []Create privacy policy page
+- []Create contact page
 - []Refactor dashboard UI
-
+  
 ## In Progress
 
-- []Write a design system document with the color scheme, typography and spacing & padding & radius (15m)
-- [x]Write content for the homepage (30m)
+- [x]Create Cloudflare turnstile overlay page
 - []Create an option to add more locations to 'save to Notion button' (20m)
-- []Check every UI code and make sure it agrees with the design system
-
+  
 ## Bugs
 
 - Markdown previewer gets to big on smaller screens.
@@ -45,3 +43,7 @@
 - [x]Connect Stripe and create the premium tier product that allow for more then 10 requests
   - [x]Add account dashboard where you can manage your tier
 - [x]Implement Cloudflare Turnstile for verifying API usage
+- [w]Write a design system document with the color scheme, typography and spacing & padding & radius (15m)
+- [x]Write content for the homepage (30m)
+- [x]Check every UI code and make sure it agrees with the design system
+- [x]Make changes to header

@@ -42,7 +42,6 @@ The visual style is inspired by Notion's own interface: calm, warm off-white sur
 
 | Element | Size | Weight | Line height |
 |---|---|---|---|
-| H1 | 30px | 500 | 1.2 |
 | H2 | 22px | 500 | 1.3 |
 | H3 | 18px | 500 | 1.4 |
 | Body | 16px | 400 | 1.7 |

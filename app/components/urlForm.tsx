@@ -11,6 +11,7 @@ type Props = {
 function URLForm({ onSummary }: Props) {
   const [url, setUrl] = useState("");
   const [token, setToken] = useState("");
+  const [showVerification, setShowVerification] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const extractVideoUrl = (url: string): string | null => {
@@ -22,7 +23,14 @@ function URLForm({ onSummary }: Props) {
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
+
     setLoading(true);
+    setShowVerification(true);
+  };
+
+  const handleVerified = async (token: string) => {
+    setLoading(true);
+    setShowVerification(false);
 
     try {
       let summary: string;
@@ -90,7 +98,7 @@ function URLForm({ onSummary }: Props) {
       <form
         action="submit"
         onSubmit={handleSubmit}
-        className="w-full flex items-center justify-center gap-2"
+        className="w-full flex items-stretch justify-center gap-2"
       >
         <input
           type="text"
@@ -101,17 +109,21 @@ function URLForm({ onSummary }: Props) {
           onChange={(e) => setUrl(e.target.value)}
         />
 
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn-primary">
           {loading ? "Loading..." : "Summarize"}
         </button>
       </form>
 
-      {!token && (
-        <Turnstile
-          className="mt-3"
-          siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-          onSuccess={(token) => setToken(token)}
-        />
+      {showVerification && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-surface rounded-lg p-6">
+            <p className="mb-4 text-center">Verifying...</p>
+            <Turnstile
+              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+              onSuccess={handleVerified}
+            />
+          </div>
+        </div>
       )}
     </div>
   );

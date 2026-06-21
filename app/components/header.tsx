@@ -18,11 +18,12 @@ function Header() {
       <Show when="signed-in">
         <div className="grid grid-cols-3 items-center w-full">
           <div className="flex items-center gap-3">
-            <Link href="/">Home</Link>
             <Link href="/dashboard">Dashboard</Link>
           </div>
 
-          <h2 className="text-center">YouTubeToNotion.com</h2>
+          <Link href="/">
+            <h2 className="text-center">YouTubeToNotion.com</h2>
+          </Link>
 
           <div className="flex justify-end">
             <UserButton />

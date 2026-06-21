@@ -4,6 +4,8 @@ import URLForm from "../urlForm";
 import SaveToNotionButton from "../saveToNotionButton";
 import CopyButton from "../copyButton";
 import MarkdownPreview from "../markdownPreview";
+import HowItWorks from "../howItWorks";
+import Benefits from "../benefits";
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -38,7 +40,7 @@ function SummaryPage() {
   return (
     <div className="min-h-screen bg-app">
       <div className="px-6 py-16 md:py-24 max-w-2xl mx-auto">
-        <div className="flex flex-col items-center text-center bg-surface">
+        <div className="flex flex-col items-center text-center">
           <span className="badge badge-neutral mb-5">
             100% free, no sign-up required
           </span>
@@ -57,18 +59,18 @@ function SummaryPage() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <span className="badge badge-neutral">Any language</span>
-            <span className="badge badge-neutral">Markdown output</span>
-            <span className="badge badge-accent">Saves to Notion</span>
+            <span className="badge-neutral">Markdown output</span>
+            <span className="badge-neutral">Any language</span>
+            <span className="badge-accent">Saves to Notion</span>
           </div>
         </div>
 
         {/* Result */}
         {summary && (
-          <div className="mt-12 md:mt-16">
+            <div className="mt-16 md:mt-20">
             <div className="flex items-center justify-between mb-3">
               <p className="text-label">Summary</p>
-              <div className="flex items-center gap-2">
+              <div className="flex items-stretch gap-2">
                 <CopyButton summary={summary} />
                 <SaveToNotionButton summary={summary} />
               </div>
@@ -80,6 +82,9 @@ function SummaryPage() {
           </div>
         )}
       </div>
+
+      <HowItWorks />
+      <Benefits />
     </div>
   );
 }

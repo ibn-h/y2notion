@@ -1,35 +1,27 @@
-## How it works?
+## How it works
 
 ### Paste your URL
 
-Pick any video you want summarized, copy the url and paste it.
+Copy the link of any YouTube video and drop it in.
 
 ### Get your summary
 
-Click on the summarize button and let your markdown summary get generated. 
+Click summarize and your markdown summary is ready in seconds.
 
 ### Save to Notion
 
-Select your desired location in your Notion workspace and save it. Or simply copy the markdown text and use it however you like.
+Pick a page or database in your workspace and save it there — or copy the markdown and use it anywhere.
 
 ## Why Y2Notion?
 
-Y2Notion comes with three main benefits. Firstly you don't have to manually copy and paste it into AI to generate a summary and save it to Notion. The whole process is automated and with two clicks you achieve the same as you would have with multiple steps.
-
-Being able to convert a YouTube video to a concise summary allows you to:
-
-- Read the summary while commuting.
-- Bring the summary up whenever you need it.
-- Understand the message of a video without completely having to read it.
-
 ### Save time
 
-Avoid switching between multiple platforms with the click of two buttons.
+Skip the video and get straight to the key points — no more switching between five tabs.
 
-### Stays in Notion
+### Stays in your workspace
 
-Summaries save directly into your workspace, no copy-pasting.
+Your summary lands exactly where your notes already live. No copy-pasting required.
 
-### Built for any language
+### Works in any language
 
-Works with whatever language the video is spoken in.
+Get a summary in the same language as the video — no extra setup.

@@ -1,12 +1,11 @@
 function Footer() {
   return (
     <footer className="border-t border-app bg-surface">
-      <p className="px-6 py-3 text-center text-xs text-muted border-b border-app">
+      <p className="px-6 py-3 pt-8 text-center text-xs text-muted border-b border-app">
         Y2Notion is an independent tool and is not affiliated with YouTube,
         Google, or Notion Labs, Inc.
       </p>
 
-      {/* Footer content */}
       <div className="px-6 py-6 max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-small text-muted">
           &copy; {new Date().getFullYear()} Y2Notion. All rights reserved.

@@ -2,10 +2,11 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --color-bg: #f7f6f3;
   --color-surface: #ffffff;
   --color-border: #e9e8e3;
   --color-text: #2f2f2f;
-  --color-muted: #9b9a97;
+  --color-muted: #6e6d68;
   --color-accent: #e16f56;
   --color-accent-hover: #c95c44;
 
@@ -15,8 +16,8 @@
 
 @layer base {
   body {
-    background-color: white;
-    color: black;
+    background-color: var(--color-bg);
+    color: var(--color-text);
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.7;
@@ -42,6 +43,9 @@
   .bg-surface {
     background-color: var(--color-surface);
   }
+  .border-app {
+    border-color: var(--color-border);
+  }
   .text-muted {
     color: var(--color-muted);
   }
@@ -66,12 +70,15 @@
 
 @layer components {
   .card {
-    @apply bg-surface rounded-lg border p-5;
+    @apply bg-surface rounded-lg border border-[var(--color-border)] p-5;
   }
 
-  .btn {
+  .btn-primary,
+  .btn-accent,
+  .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer;
   }
+
   .btn-primary {
     @apply bg-[#2F2F2F] text-white hover:bg-[#1a1a1a];
   }
@@ -79,19 +86,22 @@
     @apply bg-accent text-white hover:bg-[#C95C44];
   }
   .btn-ghost {
-    @apply bg-transparent text-[#2F2F2F] border hover:bg-[#F7F6F3];
+    @apply bg-transparent text-[#2F2F2F] border border-[var(--color-border)] hover:bg-[#F7F6F3];
   }
 
   .input {
-    @apply w-full px-3 py-2.5 text-sm bg-surface border rounded-md
+    @apply w-full px-3 py-2.5 text-sm bg-surface border border-[var(--color-border)] rounded-md
            placeholder:text-[#9B9A97]
            focus:outline-none focus:ring-2 focus:ring-[#2F2F2F] focus:border-transparent
            transition-colors;
   }
 
-  .badge {
+  .badge-neutral,
+  .badge-accent,
+  .badge-success {
     @apply inline-flex items-center px-2.5 py-0.5 text-xs rounded font-medium;
   }
+
   .badge-neutral {
     @apply bg-[#F7F6F3] text-[#2F2F2F] border border-[#E9E8E3];
   }
