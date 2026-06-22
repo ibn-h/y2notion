@@ -2,7 +2,7 @@
 
 ## Not Started
 
-- []Ask AI for general feedback on codebase and make important changes
+- [x]Ask AI for general feedback on codebase and make important changes
   
 ## In Progress
 

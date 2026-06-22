@@ -20,12 +20,17 @@ export async function POST() {
     );
   }
 
-  const session = await stripe.billingPortal.sessions.create({
-    customer: customerId,
-    return_url: "http://localhost:3000/dashboard",
-  });
+  try {
+    const session = await stripe.billingPortal.sessions.create({
+      customer: customerId,
+      return_url: "http://localhost:3000/dashboard",
+    });
 
-  console.log(session)
-
-  return NextResponse.json({ url: session.url });
+    return NextResponse.json({ url: session.url });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "something went wrong while opening stripe portal" },
+      { status: 500 },
+    );
+  }
 }

@@ -11,7 +11,7 @@ export async function GET() {
   const accessToken = user.privateMetadata.notionAccessToken as string;
 
   if (!accessToken) {
-    NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+    return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
   try {

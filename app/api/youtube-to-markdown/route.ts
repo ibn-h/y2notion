@@ -4,9 +4,18 @@ import { summarizeToMd } from "@/app/lib/groq";
 import { clerkClient, auth } from "@clerk/nextjs/server";
 import { proRatelimit, freeRatelimit } from "@/app/lib/ratelimit";
 import { verifyTurnstile } from "@/app/lib/turnstile";
+import { isValidYouTubeUrl } from "@/app/lib/youtube";
 
 export async function POST(request: Request) {
   const { url, token } = await request.json();
+
+  if (!url || !isValidYouTubeUrl(url)) {
+    return Response.json({ error: "invalid YouTube url" }, { status: 400 });
+  }
+
+  if (!token || (token as string).length === 0) {
+    return Response.json({ error: "invalid YouTube url" }, { status: 400 });
+  }
 
   const isVerified = await verifyTurnstile(token);
 

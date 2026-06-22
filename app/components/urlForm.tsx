@@ -3,6 +3,7 @@
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useState } from "react";
 import { toast } from "sonner";
+import { extractVideoUrl } from "@/app/lib/youtube";
 
 type Props = {
   onSummary: (summary: string) => void;
@@ -10,16 +11,8 @@ type Props = {
 
 function URLForm({ onSummary }: Props) {
   const [url, setUrl] = useState("");
-  const [token, setToken] = useState("");
   const [showVerification, setShowVerification] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  const extractVideoUrl = (url: string): string | null => {
-    const match = url.match(
-      /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/,
-    );
-    return match ? match[1] : null;
-  };
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();

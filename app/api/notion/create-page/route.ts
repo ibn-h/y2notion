@@ -1,6 +1,7 @@
 import { createNotionPage, NotionParent } from "@/app/lib/notion";
 import { NextRequest, NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
+import { z } from "zod";
 
 export async function POST(request: NextRequest) {
   const { userId } = await auth();
@@ -14,7 +15,26 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
-  const { content, page_id, data_source_id } = await request.json();
+  const schema = z
+    .object({
+      content: z.string().min(0),
+      page_id: z.string().optional(),
+      data_source_id: z.string().optional(),
+    })
+    .refine((data) => data.page_id || data.data_source_id, {
+      error: "page_id or data_source_id is required",
+    });
+
+  const result = schema.safeParse(await request.json());
+
+  if (!result.success) {
+    return Response.json(
+      { error: result.error.issues[0].message },
+      { status: 400 },
+    );
+  }
+
+  const { content, page_id, data_source_id } = result.data;
 
   if (!page_id && !data_source_id)
     return NextResponse.json(
@@ -26,7 +46,7 @@ export async function POST(request: NextRequest) {
     const location: NotionParent =
       page_id != null
         ? { type: "page_id", page_id: page_id }
-        : { type: "data_source_id", data_source_id: data_source_id };
+        : { type: "data_source_id", data_source_id: data_source_id! };
 
     await createNotionPage(accessToken, content, location);
     return NextResponse.json({ successful: true });
