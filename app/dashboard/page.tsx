@@ -20,6 +20,11 @@ export default async function DashboardPage() {
   const user = await client.users.getUser(userId);
   const isPro = !!user.privateMetadata.isPro;
 
+  const authResponse = await fetch(
+    "http://localhost:3000/api/notion/auth-status",
+  );
+  const { notionIsConnected } = await authResponse.json();
+
   return (
     <div className="min-h-screen bg-app p-4 sm:p-8">
       <div className="max-w-4xl mx-auto">
@@ -51,6 +56,17 @@ export default async function DashboardPage() {
                 <p className="text-text">
                   {formatDate(new Date(user.createdAt), navigator.language)}
                 </p>
+              </div>
+              <div>
+                <label className="text-sm text-muted block mb-2">
+                  Notion workspace
+                </label>
+
+                {notionIsConnected ? (
+                  <span className="badge-success">Connected</span>
+                ) : (
+                  <span className="badge-neutral">Not connected</span>
+                )}
               </div>
             </div>
           </div>

@@ -4,13 +4,11 @@
 
 - [] Add SEO essentials
 - [] Test every functionality of the application with a checklist  
-- []Add Notion connected state to dashboard
 
 ## In Progress
 
-- [x] Add feature flag for stripe payments & premium tier
-- [] Add lib/constants.ts and add FREE_TIER_LIMIT variable
-- [] Add option to delete user account
+- [x]Add Notion connected state to dashboard
+
   
 ## Done
 
@@ -49,3 +47,5 @@
 - [x]Ask AI for general feedback on codebase and make important changes
 - [x]Fix bugs
 - [x]Improve color contrast
+- [x] Add feature flag for stripe payments & premium tier
+- [x] Add lib/constants.ts and add FREE_TIER_LIMIT variable

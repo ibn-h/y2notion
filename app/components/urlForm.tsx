@@ -39,7 +39,6 @@ function URLForm({ onSummary }: Props) {
 
         if (response.status == 429) {
           toast.error("You have reached your daily limit, try again tomorrow.");
-          //TODO: Prompt user to buy premium tier if he hasn't yet
           return;
         }
 

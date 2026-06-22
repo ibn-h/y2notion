@@ -20,7 +20,7 @@ function HowItWorks() {
   ];
 
   return (
-    <section className="py-16 md:py-20 border-app border-y">
+    <section className="py-16 md:py-20 border-app border-y bg-white">
       <div className="max-w-2xl mx-auto px-6">
         <h2 className="text-center mb-10 md:mb-12">How it works</h2>
 
