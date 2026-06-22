@@ -2,6 +2,15 @@ import { auth, clerkClient } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { ManageSubscriptionButton } from "../components/manageSubscriptionButton";
 import { UpgradeButton } from "../components/upgradeButton";
+import { STRIPE_ENABLED } from "../lib/constants";
+
+function formatDate(date: Date, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
 
 export default async function DashboardPage() {
   const { userId } = await auth();
@@ -24,7 +33,7 @@ export default async function DashboardPage() {
 
         {/* Account Card */}
         <div className="card mb-6">
-          <div className="border-b border-border pb-6 mb-6">
+          <div className="border-border">
             <h3 className="text-lg font-medium text-text mb-4">Profile</h3>
             <div className="space-y-4">
               <div>
@@ -35,35 +44,49 @@ export default async function DashboardPage() {
                   {user.emailAddresses[0]?.emailAddress}
                 </p>
               </div>
-            </div>
-          </div>
-
-          {/* Plan Section */}
-          <div className="border-b border-border pb-6 mb-6">
-            <h3 className="text-lg font-medium text-text mb-4">Current plan</h3>
-            <div className="flex items-center justify-between">
               <div>
-                <p className="text-text font-medium">
-                  {isPro ? "Pro" : "Free"} plan
-                </p>
-                <p className="text-sm text-muted mt-1">
-                  {isPro
-                    ? "You have full access to all features"
-                    : "Limited to basic features"}
+                <label className="text-sm text-muted block mb-2">
+                  Creation date
+                </label>
+                <p className="text-text">
+                  {formatDate(new Date(user.createdAt), navigator.language)}
                 </p>
               </div>
-              {isPro ? (
-                <span className="badge-success">Active</span>
-              ) : (
-                <span className="badge-neutral">Standard</span>
-              )}
             </div>
           </div>
 
-          {/* Actions */}
-          <div className="flex gap-3">
-            {isPro ? <ManageSubscriptionButton /> : <UpgradeButton />}
-          </div>
+          {STRIPE_ENABLED && (
+            <>
+              {/* Plan Section */}
+              <div className="border-b border-border pb-6 mb-6">
+                <h3 className="text-lg font-medium text-text mb-4">
+                  Current plan
+                </h3>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-text font-medium">
+                      {isPro ? "Pro" : "Free"} plan
+                    </p>
+                    <p className="text-sm text-muted mt-1">
+                      {isPro
+                        ? "You have full access to all features"
+                        : "Limited to basic features"}
+                    </p>
+                  </div>
+                  {isPro ? (
+                    <span className="badge-success">Active</span>
+                  ) : (
+                    <span className="badge-neutral">Standard</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex gap-3">
+                {isPro ? <ManageSubscriptionButton /> : <UpgradeButton />}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

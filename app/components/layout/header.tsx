@@ -25,8 +25,7 @@ function Header() {
 
           <Link href="/" className="flex justify-center">
             <h2 className="text-center text-sm sm:text-[22px] leading-tight whitespace-nowrap">
-              <span className="hidden sm:inline">YouTubeToNotion.com</span>
-              <span className="sm:hidden">Y2Notion</span>
+              <span>Y2Notion</span>
             </h2>
           </Link>
 

@@ -14,11 +14,11 @@ The visual style is inspired by Notion's own interface: calm, warm off-white sur
 
 | Token | Value | Usage |
 |---|---|---|
-| `--color-bg` | `#F7F6F3` | Page background |
+| `--color-bg` | `#F4F4F2` | Page background |
 | `--color-surface` | `#FFFFFF` | Cards, inputs, raised surfaces |
 | `--color-border` | `#E9E8E3` | Borders, dividers |
-| `--color-text` | `#2F2F2F` | Primary text |
-| `--color-muted` | `#9B9A97` | Secondary text, labels, placeholders |
+| `--color-text` | `#1E1E1E` | Primary text |
+| `--color-muted` | `#616060` | Secondary text, labels, placeholders |
 | `--color-accent` | `#E16F56` | Primary CTA, highlights |
 | `--color-accent-hover` | `#C95C44` | Accent hover state |
 
@@ -133,4 +133,4 @@ Rendered summaries use `react-markdown` with Tailwind's `@tailwindcss/typography
 |---|---|
 | CSS tokens & component classes | `app/globals.css` |
 | Font loading | `app/layout.tsx` |
-| This document | `docs/design-system.md` |
+| This document | `docs/design.md` |

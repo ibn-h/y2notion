@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getTranscript } from "@/app/lib/transcript";
 import { summarizeToMd } from "@/app/lib/groq";
-import { clerkClient, auth } from "@clerk/nextjs/server";
-import { proRatelimit, freeRatelimit } from "@/app/lib/ratelimit";
+import { auth } from "@clerk/nextjs/server";
+import { freeRatelimit } from "@/app/lib/ratelimit";
 import { verifyTurnstile } from "@/app/lib/turnstile";
 import { isValidYouTubeUrl } from "@/app/lib/youtube";
 import { z } from "zod";
@@ -35,18 +35,7 @@ export async function POST(request: Request) {
   const identifier =
     userId ?? request.headers.get("x-forwarded-for") ?? "anonymous";
 
-  let isPro = false;
-
-  if (userId) {
-    const client = await clerkClient();
-    const user = await client.users.getUser(userId!);
-
-    isPro = !!user.privateMetadata.isPro;
-  }
-
-  const { success } = await (isPro ? proRatelimit : freeRatelimit).limit(
-    identifier,
-  );
+  const { success } = await freeRatelimit.limit(identifier);
 
   if (!success) {
     return Response.json({ error: "Daily limit reached" }, { status: 429 });

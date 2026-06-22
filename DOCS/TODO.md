@@ -2,17 +2,16 @@
 
 ## Not Started
 
-- []Improve color contrast
-  
+- [] Add SEO essentials
+- [] Test every functionality of the application with a checklist  
+- []Add Notion connected state to dashboard
+
 ## In Progress
 
-
-## Bugs
-
-## Ideas
-
-
-
+- [x] Add feature flag for stripe payments & premium tier
+- [] Add lib/constants.ts and add FREE_TIER_LIMIT variable
+- [] Add option to delete user account
+  
 ## Done
 
 - [x]Make youtube-to-markdown route
@@ -36,7 +35,7 @@
 - [x]Connect Stripe and create the premium tier product that allow for more then 10 requests
   - [x]Add account dashboard where you can manage your tier
 - [x]Implement Cloudflare Turnstile for verifying API usage
-- [w]Write a design system document with the color scheme, typography and spacing & padding & radius (15m)
+- [x] Write a design system document with the color scheme, typography and spacing & padding & radius (15m)
 - [x]Write content for the homepage (30m)
 - [x]Check every UI code and make sure it agrees with the design system
 - [x]Make changes to header
@@ -47,6 +46,6 @@
 - [x]Refactor dashboard UI & marketing UI
 - [x]Ask AI for feedback on UI
 - [x]Run security security check with AI
-- [x]Run security security check with AI
 - [x]Ask AI for general feedback on codebase and make important changes
 - [x]Fix bugs
+- [x]Improve color contrast
