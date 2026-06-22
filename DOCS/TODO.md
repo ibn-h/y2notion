@@ -2,17 +2,12 @@
 
 ## Not Started
 
-- [x]Ask AI for general feedback on codebase and make important changes
-- []Fix bugs
+- []Improve color contrast
   
 ## In Progress
 
-- [x]Run security security check with AI
 
 ## Bugs
-
-- Markdown previewer gets to big on smaller screens.
-- Users needs to be able to add more locations if he has 1 or none possible options to save a Notion page.
 
 ## Ideas
 
@@ -52,3 +47,6 @@
 - [x]Refactor dashboard UI & marketing UI
 - [x]Ask AI for feedback on UI
 - [x]Run security security check with AI
+- [x]Run security security check with AI
+- [x]Ask AI for general feedback on codebase and make important changes
+- [x]Fix bugs
