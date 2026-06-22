@@ -78,9 +78,7 @@ function URLForm({ onSummary }: Props) {
         const { success } = await saveResponse.json();
         window.history.pushState({}, "", `summary?v=${videoId}`);
 
-        if (success) {
-          toast.success("Successfully saved summary.");
-        } else {
+        if (!success) {
           toast.error("Something went wrong while trying to save summary.");
         }
       } catch (error) {
@@ -98,7 +96,7 @@ function URLForm({ onSummary }: Props) {
       <form
         action="submit"
         onSubmit={handleSubmit}
-        className="w-full flex items-stretch justify-center gap-2"
+        className="w-full flex items-stretch justify-center gap-3"
       >
         <input
           type="text"

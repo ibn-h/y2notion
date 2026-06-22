@@ -1,16 +1,23 @@
+"use client";
+
+import { FaBolt, FaLock, FaGlobe } from "react-icons/fa";
+
 function Benefits() {
   const reasons = [
     {
+      icon: FaBolt,
       title: "Save time",
       description:
-        "Skip the video and get straight to the key points — no more switching between five tabs.",
+        "Get straight to the key points without leaving your workflow — no context switching required.",
     },
     {
+      icon: FaLock,
       title: "Stays in your workspace",
       description:
         "Your summary lands exactly where your notes already live. No copy-pasting required.",
     },
     {
+      icon: FaGlobe,
       title: "Works in any language",
       description:
         "Get a summary in the same language as the video — no extra setup.",
@@ -23,14 +30,20 @@ function Benefits() {
         <h2 className="text-center mb-10 md:mb-12">Why Y2Notion?</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {reasons.map((reason) => (
-            <div key={reason.title} className="card">
-              <h3 className="mb-2">{reason.title}</h3>
-              <p className="text-[15px] text-muted leading-relaxed">
-                {reason.description}
-              </p>
-            </div>
-          ))}
+          {reasons.map((reason) => {
+            const IconComponent = reason.icon;
+            return (
+              <div key={reason.title} className="card">
+                <div className="flex items-center gap-3 mb-3">
+                  <IconComponent className="text-accent text-xl shrink-0" />
+                  <h3 className="font-medium text-text">{reason.title}</h3>
+                </div>
+                <p className="text-sm text-muted leading-relaxed">
+                  {reason.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

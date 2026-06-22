@@ -2,7 +2,7 @@
 
 **Last updated: June 21, 2026**
 
-This Privacy Policy explains how Y2Notion ("we," "us," "our") collects, uses, and protects your information when you use our application (the "Service"). By using Y2Notion, you agree to the practices described below.
+This Privacy Policy explains how Y2Notion collects, uses, and protects your information when you use our application (the "Service"). By using Y2Notion, you agree to the practices described below.
 
 This document is provided as a general template and does not constitute legal advice. We recommend having it reviewed by a qualified lawyer before publishing, particularly regarding GDPR compliance.
 

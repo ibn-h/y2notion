@@ -6,7 +6,7 @@ import { SignInButton, SignUpButton, UserButton, Show } from "@clerk/nextjs";
 
 function Header() {
   return (
-    <header className="flex justify-end items-center px-8 py-4 gap-4 h-16 bg-white">
+    <header className="flex justify-end items-center px-6 py-4 gap-4 h-16 bg-surface border-b border-app">
       <Show when="signed-out">
         <SignInButton>
           <button className="btn btn-ghost">Sign In</button>

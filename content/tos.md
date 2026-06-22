@@ -2,7 +2,7 @@
 
 **Last updated: June 21, 2026**
 
-Welcome to Y2Notion ("we," "us," "our," or the "Service"). These Terms of Service ("Terms") govern your access to and use of Y2Notion, including our website, application, and any related services. By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.
+Welcome to Y2Notion. These Terms of Service govern your access to and use of Y2Notion, including our website, application, and any related services. By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.
 
 ---
 
@@ -48,7 +48,7 @@ We reserve the right to suspend access for any account found in violation of thi
 ## 5. Subscriptions and Payment
 
 ### 5.1 Free and Pro tiers
-Y2Notion offers a free tier with usage limits and a paid "Pro" tier with expanded usage and Notion integration. Current pricing is displayed on our website and may change with notice.
+Y2Notion offers a free tier with usage limits and a paid "Pro" tier with expanded usage.
 
 ### 5.2 Billing
 Pro subscriptions are billed on a recurring basis (monthly) through our payment processor, Stripe. By subscribing, you authorize us to charge your chosen payment method automatically each billing cycle.

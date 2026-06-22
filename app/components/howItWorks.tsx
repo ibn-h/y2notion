@@ -27,7 +27,7 @@ function HowItWorks() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
           {steps.map((step) => (
             <div key={step.number} className="flex flex-col items-start">
-              <span className="text-3xl font-medium text-muted mb-2">
+              <span className="mb-5 inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-white font-medium text-sm">
                 {step.number}
               </span>
               <h3 className="mb-2">{step.title}</h3>

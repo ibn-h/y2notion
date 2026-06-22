@@ -2,15 +2,12 @@
 
 ## Not Started
 
-- [x]Create privacy policy page
-- [x]Add contact section to footer
-- []Refactor dashboard UI
+- []Ask AI for general feedback on codebase and make important changes
   
 ## In Progress
 
-- [x]Create Cloudflare turnstile overlay page
-- [x]Create an option to add more locations to 'save to Notion button' (20m)
-  
+- []Run security security check with AI
+
 ## Bugs
 
 - Markdown previewer gets to big on smaller screens.
@@ -47,3 +44,9 @@
 - [x]Write content for the homepage (30m)
 - [x]Check every UI code and make sure it agrees with the design system
 - [x]Make changes to header
+- [x]Create Cloudflare turnstile overlay page
+- [x]Create an option to add more locations to 'save to Notion button' (20m)
+- [x]Create privacy policy page
+- [x]Add contact section to footer
+- [x]Refactor dashboard UI & marketing UI
+- [x]Ask AI for feedback on UI
