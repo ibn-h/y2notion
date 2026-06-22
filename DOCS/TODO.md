@@ -3,10 +3,11 @@
 ## Not Started
 
 - [x]Ask AI for general feedback on codebase and make important changes
+- []Fix bugs
   
 ## In Progress
 
-- []Run security security check with AI
+- [x]Run security security check with AI
 
 ## Bugs
 
@@ -50,3 +51,4 @@
 - [x]Add contact section to footer
 - [x]Refactor dashboard UI & marketing UI
 - [x]Ask AI for feedback on UI
+- [x]Run security security check with AI

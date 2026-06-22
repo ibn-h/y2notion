@@ -5,15 +5,22 @@ import { clerkClient, auth } from "@clerk/nextjs/server";
 import { proRatelimit, freeRatelimit } from "@/app/lib/ratelimit";
 import { verifyTurnstile } from "@/app/lib/turnstile";
 import { isValidYouTubeUrl } from "@/app/lib/youtube";
+import { z } from "zod";
+
+const postBodySchema = z.object({
+  url: z.url(),
+  token: z.string().min(1),
+});
 
 export async function POST(request: Request) {
-  const { url, token } = await request.json();
-
-  if (!url || !isValidYouTubeUrl(url)) {
-    return Response.json({ error: "invalid YouTube url" }, { status: 400 });
+  const parsed = postBodySchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: "invalid payload" }, { status: 400 });
   }
 
-  if (!token || (token as string).length === 0) {
+  const { url, token } = parsed.data;
+
+  if (!isValidYouTubeUrl(url)) {
     return Response.json({ error: "invalid YouTube url" }, { status: 400 });
   }
 

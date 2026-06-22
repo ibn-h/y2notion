@@ -11,7 +11,7 @@ export function ManageSubscriptionButton() {
 
       const data = await response.json();
 
-      if (!response.ok) throw new Error();
+      if (!response.ok) throw new Error("Failed to to create portal session");
 
       window.location.href = data.url;
     } catch (error) {
