@@ -3,7 +3,7 @@
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useState } from "react";
 import { toast } from "sonner";
-import { extractVideoUrl } from "@/app/lib/youtube";
+import { extractVideoUrl, isValidYouTubeUrl } from "@/app/lib/youtube";
 
 type Props = {
   onSummary: (summary: string) => void;
@@ -16,6 +16,13 @@ function URLForm({ onSummary }: Props) {
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
+
+    if (!isValidYouTubeUrl(url)) {
+      console.log("Invalid YouTube URL");
+      
+      toast.error("Invalid YouTube URL, please try again.");
+      return;
+    }
 
     setLoading(true);
     setShowVerification(true);

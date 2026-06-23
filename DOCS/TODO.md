@@ -2,13 +2,13 @@
 
 ## Not Started
 
-- [] Add SEO essentials
 - [] Test every functionality of the application with a checklist  
 
 ## In Progress
 
-- [x]Add Notion connected state to dashboard
-
+- [x] Add Notion connected state to dashboard
+- [x] Add SEO essentials
+- [] Redirect user to summary page after Notion OAuth
   
 ## Done
 

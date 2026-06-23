@@ -24,8 +24,6 @@ export async function POST(request: Request) {
     const session = event.data.object as Stripe.Checkout.Session;
     const userId = session.metadata?.userId;
 
-    console.log(`User ${userId} bought premium tier`);
-
     if (userId) {
       const client = await clerkClient();
       await client.users.updateUserMetadata(userId, {

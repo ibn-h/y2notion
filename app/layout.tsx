@@ -1,10 +1,11 @@
 import { ClerkProvider } from "@clerk/nextjs";
-import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 
 import Footer from "./components/layout/footer";
 import Header from "./components/layout/header";
+import JsonLd from "./components/seo/json-ld";
+import { buildGlobalMetadata, homePageSchemas } from "./lib/seo";
 
 import "./globals.css";
 
@@ -13,10 +14,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Y2Notion",
-  description: "Y2Notion homepage",
-};
+export const metadata = buildGlobalMetadata();
 
 export default function RootLayout({
   children,
@@ -26,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <JsonLd data={homePageSchemas()} />
         <Toaster />
 
         <ClerkProvider>

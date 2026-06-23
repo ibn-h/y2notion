@@ -13,6 +13,8 @@ function formatDate(date: Date, locale: string) {
 }
 
 export default async function DashboardPage() {
+  console.log("DashboardPage");
+
   const { userId } = await auth();
   if (!userId) redirect("/sign-in");
 
@@ -23,14 +25,20 @@ export default async function DashboardPage() {
   const authResponse = await fetch(
     "http://localhost:3000/api/notion/auth-status",
   );
-  const { notionIsConnected } = await authResponse.json();
+  if (!authResponse.ok) throw new Error("Failed to load notion auth status");
+
+  const body = await authResponse.json();
+
+  console.log(body);
+
+  const { notionIsConnected } = body;
 
   return (
     <div className="min-h-screen bg-app p-4 sm:p-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h2 className="text-2xl font-medium text-text">Account settings</h2>
+          <h1 className="text-2xl font-medium text-text">Account settings</h1>
           <p className="text-muted mt-1">
             Manage your profile and subscription
           </p>

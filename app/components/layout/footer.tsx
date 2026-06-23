@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FiGithub, FiMail } from "react-icons/fi";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -14,19 +15,22 @@ function Footer() {
           &copy; {new Date().getFullYear()} Y2Notion. All rights reserved.
         </p>
 
-        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-small">
-          <a
+        <nav
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-small"
+          aria-label="Legal"
+        >
+          <Link
             href="/terms"
             className="text-muted hover:text-accent transition-colors"
           >
             Terms of Service
-          </a>
-          <a
+          </Link>
+          <Link
             href="/privacy"
             className="text-muted hover:text-accent transition-colors"
           >
             Privacy Policy
-          </a>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-4">

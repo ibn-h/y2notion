@@ -9,5 +9,7 @@ export async function GET() {
   const user = await client.users.getUser(userId);
   const notionIsConnected = !!user.privateMetadata.notionAccessToken;
 
+  console.log(user.privateMetadata);
+
   return NextResponse.json({ notionIsConnected });
 }

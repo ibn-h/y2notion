@@ -15,10 +15,12 @@ function Header() {
           </Show>
         </div>
 
-        <Link href="/" className="flex justify-center">
-          <h2 className="text-center text-sm sm:text-[22px] leading-tight whitespace-nowrap">
-            Y2Notion
-          </h2>
+        <Link
+          href="/"
+          className="flex justify-center text-center text-sm sm:text-[22px] leading-tight whitespace-nowrap font-medium"
+          aria-label="Y2Notion home"
+        >
+          Y2Notion
         </Link>
 
         <div className="flex justify-end gap-3 sm:gap-4">
