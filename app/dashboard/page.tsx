@@ -13,25 +13,14 @@ function formatDate(date: Date, locale: string) {
 }
 
 export default async function DashboardPage() {
-  console.log("DashboardPage");
-
   const { userId } = await auth();
   if (!userId) redirect("/sign-in");
 
   const client = await clerkClient();
   const user = await client.users.getUser(userId);
-  const isPro = !!user.privateMetadata.isPro;
 
-  const authResponse = await fetch(
-    "http://localhost:3000/api/notion/auth-status",
-  );
-  if (!authResponse.ok) throw new Error("Failed to load notion auth status");
-
-  const body = await authResponse.json();
-
-  console.log(body);
-
-  const { notionIsConnected } = body;
+  const isNotionConnected = !!user.privateMetadata.notionAccessToken;
+  const isPro = false;
 
   return (
     <div className="min-h-screen bg-app p-4 sm:p-8">
@@ -70,7 +59,7 @@ export default async function DashboardPage() {
                   Notion workspace
                 </label>
 
-                {notionIsConnected ? (
+                {isNotionConnected ? (
                   <span className="badge-success">Connected</span>
                 ) : (
                   <span className="badge-neutral">Not connected</span>

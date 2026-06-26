@@ -7,9 +7,10 @@ export async function GET() {
 
   const client = await clerkClient();
   const user = await client.users.getUser(userId);
-  const notionIsConnected = !!user.privateMetadata.notionAccessToken;
 
-  console.log(user.privateMetadata);
+  console.log(`Private meta data: ${user.privateMetadata}`);
 
-  return NextResponse.json({ notionIsConnected });
+  return NextResponse.json({
+    notionIsConnected: !!user.privateMetadata.notionAccessToken,
+  });
 }
