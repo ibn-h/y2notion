@@ -6,10 +6,9 @@
   
 ## In Progress
 
-- [x] Fix auth-status route
-- [x] Fix saving to notion
-- [x] Test every functionality of the application with a checklist  
-- [x] Redirect user to summary page after Notion OAuth
+- [] Fix RLS in Supabase
+- [] Make Cloudflare work in production
+- [] Create README.md file and make GitHub repo public
   
 ## Done
 
@@ -52,3 +51,7 @@
 - [x] Add lib/constants.ts and add FREE_TIER_LIMIT variable
 - [x] Add Notion connected state to dashboard
 - [x] Add SEO essentials
+- [x] Fix auth-status route
+- [x] Fix saving to notion
+- [x] Test every functionality of the application with a checklist  
+- [x] Redirect user to summary page after Notion OAuth
