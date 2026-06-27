@@ -25,12 +25,7 @@ export async function POST(request: NextRequest) {
       error: "page_id or data_source_id is required",
     });
 
-  const body = await request.json();
-  console.log(body);
-
-  const result = schema.safeParse(body);
-
-  console.log("Result: ", result);
+  const result = schema.safeParse(await request.json());
 
   if (!result.success) {
     console.error("Errors: ", result.error);

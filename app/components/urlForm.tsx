@@ -4,22 +4,25 @@ import { Turnstile } from "@marsidev/react-turnstile";
 import { useState } from "react";
 import { toast } from "sonner";
 import { extractVideoUrl, isValidYouTubeUrl } from "@/app/lib/youtube";
+import { useUser } from "@clerk/nextjs";
 
 type Props = {
   onSummary: (summary: string) => void;
 };
 
 function URLForm({ onSummary }: Props) {
+  const { isSignedIn, isLoaded } = useUser();
+
   const [url, setUrl] = useState("");
   const [showVerification, setShowVerification] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  if (!isLoaded) return null;
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
     if (!isValidYouTubeUrl(url)) {
-      console.log("Invalid YouTube URL");
-      
       toast.error("Invalid YouTube URL, please try again.");
       return;
     }
@@ -63,27 +66,29 @@ function URLForm({ onSummary }: Props) {
         return;
       }
 
-      try {
-        const videoId = extractVideoUrl(url);
+      if (isSignedIn) {
+        try {
+          const videoId = extractVideoUrl(url);
 
-        localStorage.setItem(`summary:${videoId}`, summary);
+          localStorage.setItem(`summary:${videoId}`, summary);
 
-        const saveResponse = await fetch("/api/summary", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ videoId, summary }),
-        });
+          const saveResponse = await fetch("/api/summary", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ videoId, summary }),
+          });
 
-        const { success } = await saveResponse.json();
-        window.history.pushState({}, "", `summary?v=${videoId}`);
+          const { success } = await saveResponse.json();
+          window.history.pushState({}, "", `summary?v=${videoId}`);
 
-        if (!success) {
-          toast.error("Something went wrong while trying to save summary.");
+          if (!success) {
+            toast.error("Something went wrong while trying to save summary.");
+          }
+        } catch (error) {
+          toast.error(
+            "Something went wrong while trying to generate summary, try again later.",
+          );
         }
-      } catch (error) {
-        toast.error(
-          "Something went wrong while trying to generate summary, try again later.",
-        );
       }
     } finally {
       setLoading(false);

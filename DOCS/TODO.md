@@ -7,9 +7,9 @@
 ## In Progress
 
 - [x] Fix auth-status route
-- [] Fix saving to notion
-- [] Test every functionality of the application with a checklist  
-- [] Redirect user to summary page after Notion OAuth
+- [x] Fix saving to notion
+- [x] Test every functionality of the application with a checklist  
+- [x] Redirect user to summary page after Notion OAuth
   
 ## Done
 

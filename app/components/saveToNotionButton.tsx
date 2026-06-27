@@ -46,7 +46,10 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     }
 
     if (!notionIsConnected) {
-      location.href = "/api/notion/auth";
+      const returnUrl = encodeURIComponent(location.href);
+
+      location.href = `/api/notion/auth?returnUrl=${returnUrl}`;
+
       return;
     }
 

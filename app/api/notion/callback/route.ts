@@ -1,12 +1,14 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { clerkClient, auth } from "@clerk/nextjs/server";
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const { userId } = await auth();
   if (!userId) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
+
+  const returnUrl = request.cookies.get("notion_return_url")?.value ?? "/";
 
   try {
     const response = await fetch("https://api.notion.com/v1/oauth/token", {
@@ -29,7 +31,12 @@ export async function GET(request: Request) {
       privateMetadata: { notionAccessToken: access_token },
     });
 
-    return NextResponse.redirect(new URL("/", request.url));
+    const redirectResponse = NextResponse.redirect(
+      new URL(returnUrl, request.url),
+    );
+    redirectResponse.cookies.delete("notion_return_url");
+
+    return redirectResponse;
   } catch (error) {
     return NextResponse.json(
       { error: "something went wrong" },
