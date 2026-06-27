@@ -20,13 +20,13 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     if (!isSignedIn) return;
 
     const init = async () => {
-      const data = await fetch("/api/notion/auth-status").then((res) =>
-        res.json(),
+      const { notionIsConnected } = await fetch("/api/notion/auth-status").then(
+        (res) => res.json(),
       );
 
-      setNotionIsConnected(data.notionIsConnected);
+      setNotionIsConnected(notionIsConnected);
 
-      if (data.notionIsConnected) {
+      if (notionIsConnected) {
         const { pages, dataSources } = await fetch(
           "/api/notion/locations",
         ).then((res) => res.json());
@@ -56,9 +56,11 @@ function SaveToNotionButton({ summary }: { summary: string }) {
     }
 
     const page_id =
-      selectedLocation?.object == "page" ? selectedLocation.id : null;
+      selectedLocation?.object == "page" ? selectedLocation.id : undefined;
     const data_source_id =
-      selectedLocation?.object == "data_source" ? selectedLocation.id : null;
+      selectedLocation?.object == "data_source"
+        ? selectedLocation.id
+        : undefined;
 
     setSavingToNotion(true);
 
@@ -70,9 +72,9 @@ function SaveToNotionButton({ summary }: { summary: string }) {
       body: JSON.stringify({ content: summary, page_id, data_source_id }),
     });
 
-    const { successful } = await response.json();
+    const { success } = await response.json();
 
-    if (successful)
+    if (success)
       toast.success(`Notion page has been saved to ${selectedLocation?.title}`);
 
     setSavingToNotion(false);

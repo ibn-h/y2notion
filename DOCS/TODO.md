@@ -2,14 +2,14 @@
 
 ## Not Started
 
-- [] Fix auth-status route
-- [] Test every functionality of the application with a checklist  
-- [] Redirect user to summary page after Notion OAuth
+
   
 ## In Progress
 
-
-
+- [x] Fix auth-status route
+- [] Fix saving to notion
+- [] Test every functionality of the application with a checklist  
+- [] Redirect user to summary page after Notion OAuth
   
 ## Done
 

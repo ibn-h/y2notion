@@ -25,9 +25,16 @@ export async function POST(request: NextRequest) {
       error: "page_id or data_source_id is required",
     });
 
-  const result = schema.safeParse(await request.json());
+  const body = await request.json();
+  console.log(body);
+
+  const result = schema.safeParse(body);
+
+  console.log("Result: ", result);
 
   if (!result.success) {
+    console.error("Errors: ", result.error);
+
     return Response.json(
       { error: result.error.issues[0].message },
       { status: 400 },
@@ -49,7 +56,7 @@ export async function POST(request: NextRequest) {
         : { type: "data_source_id", data_source_id: data_source_id! };
 
     await createNotionPage(accessToken, content, location);
-    return NextResponse.json({ successful: true });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error(error);
 
