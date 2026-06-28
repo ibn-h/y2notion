@@ -6,6 +6,7 @@ import Footer from "./components/layout/footer";
 import Header from "./components/layout/header";
 import JsonLd from "./components/seo/json-ld";
 import { buildGlobalMetadata, homePageSchemas } from "./lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 
@@ -26,6 +27,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <JsonLd data={homePageSchemas()} />
         <Toaster />
+        <Analytics />
 
         <ClerkProvider>
           <Header />
