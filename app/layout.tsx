@@ -7,6 +7,7 @@ import Header from "./components/layout/header";
 import JsonLd from "./components/seo/json-ld";
 import { buildGlobalMetadata, homePageSchemas } from "./lib/seo";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({
         <JsonLd data={homePageSchemas()} />
         <Toaster />
         <Analytics />
+        <SpeedInsights />
 
         <ClerkProvider>
           <Header />
