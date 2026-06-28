@@ -1,10 +1,13 @@
-import { fetchTranscript } from "youtube-transcript-plus";
+import { Supadata } from "@supadata/js";
 
-export async function getTranscript(url: string) {
-  const transcript = await fetchTranscript(url, {
-    userAgent:
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-  });
+const supadata = new Supadata({ apiKey: process.env.SUPADATA_API_KEY! });
 
-  return transcript;
+export async function getTranscript(url: string): Promise<string> {
+  const result = await supadata.transcript({ url, text: true });
+
+  if ("content" in result) {
+    return result.content as string;
+  }
+
+  throw new Error(`Transcript isn't available yet. Job ID: ${result.jobId}`);
 }

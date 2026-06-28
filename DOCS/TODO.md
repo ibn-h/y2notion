@@ -6,8 +6,9 @@
   
 ## In Progress
 
+- [] Replace transcript plus with supadata
 - [] Fix RLS in Supabase
-- [] Make Cloudflare work in production
+- [x] Make Cloudflare work in production
 - [] Create README.md file and make GitHub repo public
   
 ## Done

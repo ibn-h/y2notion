@@ -1,4 +1,4 @@
-import { NextResponse, userAgent } from "next/server";
+import { NextResponse } from "next/server";
 import { getTranscript } from "@/app/lib/transcript";
 import { summarizeToMd } from "@/app/lib/groq";
 import { auth } from "@clerk/nextjs/server";

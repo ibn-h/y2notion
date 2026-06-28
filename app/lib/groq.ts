@@ -1,5 +1,4 @@
 import Groq from "groq-sdk";
-import type { TranscriptSegment } from "youtube-transcript-plus";
 
 const PROMPT = `Summarize the following YouTube transcript into a well-structured article in the same language as the transcript.
 
@@ -16,14 +15,12 @@ Transcript:`;
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-export async function summarizeToMd(transcript: TranscriptSegment[]) {
-  const text = transcript.map((s) => s.text).join(" ");
-
+export async function summarizeToMd(transcript: string) {
   const chatCompletion = await groq.chat.completions.create({
     messages: [
       {
         role: "user",
-        content: PROMPT + `\n${text}`,
+        content: PROMPT + `\n${transcript}`,
       },
     ],
     model: "openai/gpt-oss-20b",
