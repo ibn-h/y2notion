@@ -2,14 +2,12 @@
 
 ## Not Started
 
-
+- [] Create README.md file and make GitHub repo public
+- [] Fix OAuth returning error page after cancelling
   
 ## In Progress
 
-- [x] Replace transcript plus with supadata
-- [] Fix RLS in Supabase
-- [x] Make Cloudflare work in production
-- [] Create README.md file and make GitHub repo public
+
   
 ## Done
 
@@ -56,3 +54,6 @@
 - [x] Fix saving to notion
 - [x] Test every functionality of the application with a checklist  
 - [x] Redirect user to summary page after Notion OAuth
+- [x] Replace transcript plus with supadata
+- [x] Fix RLS in Supabase
+- [x] Make Cloudflare work in production
