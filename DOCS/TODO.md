@@ -2,12 +2,14 @@
 
 ## Not Started
 
-- [] Create README.md file and make GitHub repo public
+
 - [] Fix OAuth returning error page after cancelling
+- [] Improve UI of header and hero on mobile
+- [] Add icons
   
 ## In Progress
 
-
+- [x] Create README.md file and make GitHub repo public
   
 ## Done
 
