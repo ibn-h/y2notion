@@ -3,12 +3,8 @@ import ReactMarkdown from "react-markdown";
 import fs from "fs";
 import path from "path";
 
-import JsonLd from "../components/seo/json-ld";
-import {
-  breadcrumbSchema,
-  createPageMetadata,
-  webPageSchema,
-} from "../lib/seo";
+import JsonLd from "@/components/seo/json-ld";
+import { breadcrumbSchema, createPageMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Terms of Service",

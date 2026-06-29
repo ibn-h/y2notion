@@ -1,8 +1,8 @@
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { ManageSubscriptionButton } from "../components/manageSubscriptionButton";
-import { UpgradeButton } from "../components/upgradeButton";
-import { STRIPE_ENABLED } from "../lib/constants";
+import { ManageSubscriptionButton } from "@/components/manageSubscriptionButton";
+import { UpgradeButton } from "@/components/upgradeButton";
+import { STRIPE_ENABLED } from "@/lib/constants";
 
 function formatDate(date: Date, locale: string) {
   return new Intl.DateTimeFormat(locale, {

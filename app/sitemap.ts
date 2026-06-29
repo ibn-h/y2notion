@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { INDEXABLE_ROUTES, absoluteUrl } from "./lib/seo";
+import { INDEXABLE_ROUTES, absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return INDEXABLE_ROUTES.map(({ path, changeFrequency, priority }) => ({

@@ -6,7 +6,7 @@
   
 ## In Progress
 
-- [] Replace transcript plus with supadata
+- [x] Replace transcript plus with supadata
 - [] Fix RLS in Supabase
 - [x] Make Cloudflare work in production
 - [] Create README.md file and make GitHub repo public

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import SummaryPage from "../components/pages/summary";
-import { createPageMetadata } from "../lib/seo";
+import SummaryPage from "@/components/pages/summary";
+import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Summary",

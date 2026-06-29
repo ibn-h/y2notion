@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { getTranscript } from "@/app/lib/transcript";
-import { summarizeToMd } from "@/app/lib/groq";
+import { getTranscript } from "@/lib/transcript";
+import { summarizeToMd } from "@/lib/groq";
 import { auth } from "@clerk/nextjs/server";
-import { freeRatelimit } from "@/app/lib/ratelimit";
-import { verifyTurnstile } from "@/app/lib/turnstile";
-import { isValidYouTubeUrl } from "@/app/lib/youtube";
+import { freeRatelimit } from "@/lib/ratelimit";
+import { verifyTurnstile } from "@/lib/turnstile";
+import { isValidYouTubeUrl } from "@/lib/youtube";
 import { z } from "zod";
 
 const postBodySchema = z.object({

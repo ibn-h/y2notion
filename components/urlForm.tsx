@@ -3,7 +3,7 @@
 import { Turnstile } from "@marsidev/react-turnstile";
 import { useState } from "react";
 import { toast } from "sonner";
-import { extractVideoUrl, isValidYouTubeUrl } from "@/app/lib/youtube";
+import { extractVideoUrl, isValidYouTubeUrl } from "@/lib/youtube";
 import { useUser } from "@clerk/nextjs";
 
 type Props = {

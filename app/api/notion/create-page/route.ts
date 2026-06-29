@@ -1,4 +1,4 @@
-import { createNotionPage, NotionParent } from "@/app/lib/notion";
+import { createNotionPage, NotionParent } from "@/lib/notion";
 import { NextRequest, NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { z } from "zod";

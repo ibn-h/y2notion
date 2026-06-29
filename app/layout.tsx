@@ -2,10 +2,10 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 
-import Footer from "./components/layout/footer";
-import Header from "./components/layout/header";
-import JsonLd from "./components/seo/json-ld";
-import { buildGlobalMetadata, homePageSchemas } from "./lib/seo";
+import Footer from "@/components/layout/footer";
+import Header from "@/components/layout/header";
+import JsonLd from "@/components/seo/json-ld";
+import { buildGlobalMetadata, homePageSchemas } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 

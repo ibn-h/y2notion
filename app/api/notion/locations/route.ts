@@ -1,4 +1,4 @@
-import { getNotionLocations } from "@/app/lib/notion";
+import { getNotionLocations } from "@/lib/notion";
 import { NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 
