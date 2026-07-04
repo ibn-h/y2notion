@@ -2,10 +2,12 @@
 
 ## Not Started
 
-
+- [x] Update Notion oAuth URLS to production
+- [] Fix getSiteUrl() method in lib/seo/site.ts 
 - [] Fix OAuth returning error page after cancelling
 - [] Improve UI of header and hero on mobile
 - [] Add icons
+- [] Redirect user back to summary after Notion auth (**UX**) 
   
 ## In Progress
 

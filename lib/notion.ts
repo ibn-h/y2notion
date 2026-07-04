@@ -50,6 +50,9 @@ export async function getNotionLocations(accessToken: string) {
     notion.search({ filter: { property: "object", value: "data_source" } }),
   ]);
 
+  console.log(pagesResponse, dataSourcesResponse);
+  
+
   const pages: NotionPage[] = pagesResponse.results.map((page: any) => {
     const titleProperty = Object.values(page.properties).find(
       (prop: any) => prop.type === "title",

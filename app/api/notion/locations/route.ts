@@ -16,13 +16,16 @@ export async function GET() {
 
   try {
     const { pages, dataSources } = await getNotionLocations(accessToken);
+
+    console.log(pages, dataSources);
+
     return NextResponse.json({ pages, dataSources });
   } catch (error) {
     console.error(error);
 
     return NextResponse.json(
       {
-        error: "Couldn't get Notion locations, something went wrong.",
+        error: "Couldn't get Notion locations, something went wrong",
       },
       { status: 500 },
     );

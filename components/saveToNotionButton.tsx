@@ -27,9 +27,14 @@ function SaveToNotionButton({ summary }: { summary: string }) {
       setNotionIsConnected(notionIsConnected);
 
       if (notionIsConnected) {
-        const { pages, dataSources } = await fetch(
-          "/api/notion/locations",
-        ).then((res) => res.json());
+        const locationsResponse = await fetch("/api/notion/locations");
+
+        if (!locationsResponse.ok) {
+          console.error("Something went wrong retrieving Notion locations.");
+          return;
+        }
+
+        const { pages, dataSources } = await locationsResponse.json();
 
         setPages(pages);
         setDataSources(dataSources);

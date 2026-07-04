@@ -69,7 +69,6 @@ function URLForm({ onSummary }: Props) {
       if (isSignedIn) {
         try {
           const videoId = extractVideoUrl(url);
-
           localStorage.setItem(`summary:${videoId}`, summary);
 
           const saveResponse = await fetch("/api/summary", {
