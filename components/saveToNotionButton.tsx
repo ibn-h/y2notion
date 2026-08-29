@@ -82,8 +82,13 @@ function SaveToNotionButton({ summary }: { summary: string }) {
 
     const { success } = await response.json();
 
-    if (success)
+    if (success) {
       toast.success(`Notion page has been saved to ${selectedLocation?.title}`);
+    } else {
+      toast.error(
+        "Saving to Notion is temporarily unavailable. We're working on a fix.",
+      );
+    }
 
     setSavingToNotion(false);
   };
