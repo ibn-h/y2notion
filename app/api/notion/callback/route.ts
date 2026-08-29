@@ -24,11 +24,11 @@ export async function GET(request: NextRequest) {
       }),
     });
 
-    const { access_token } = await response.json();
+    const data = await response.json();
 
     const client = await clerkClient();
     await client.users.updateUserMetadata(userId, {
-      privateMetadata: { notionAccessToken: access_token },
+      privateMetadata: { notionAccessToken: data.access_token },
     });
 
     const redirectResponse = NextResponse.redirect(
@@ -38,6 +38,8 @@ export async function GET(request: NextRequest) {
 
     return redirectResponse;
   } catch (error) {
+    console.error(error);
+
     return NextResponse.json(
       { error: "something went wrong" },
       { status: 500 },

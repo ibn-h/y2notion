@@ -27,11 +27,12 @@ export async function createNotionPage(
   const notion = new Client({ auth: accessToken });
   const blocks = markdownToBlocks(content) as BlockObjectRequest[];
   const contentTitle = content.split("\n")[0];
-
   const parent: NotionParent =
     location.type === "page_id"
       ? { type: "page_id", page_id: location.page_id }
       : { type: "data_source_id", data_source_id: location.data_source_id };
+
+  console.log("Parameters for create notion page:", contentTitle, parent);
 
   await notion.pages.create({
     parent: parent,
@@ -50,20 +51,19 @@ export async function getNotionLocations(accessToken: string) {
     notion.search({ filter: { property: "object", value: "data_source" } }),
   ]);
 
-  console.log(pagesResponse, dataSourcesResponse);
-  
+  const pages: NotionPage[] = await Promise.all(
+    pagesResponse.results.map(async (page: any) => {
+      const titleProperty = Object.values(page.properties ?? {}).find(
+        (prop: any) => prop?.type === "title",
+      ) as any;
 
-  const pages: NotionPage[] = pagesResponse.results.map((page: any) => {
-    const titleProperty = Object.values(page.properties).find(
-      (prop: any) => prop.type === "title",
-    ) as any;
-
-    return {
-      id: page.id,
-      object: "page",
-      title: titleProperty?.title?.[0]?.text.content ?? "Untitled",
-    };
-  });
+      return {
+        id: page.id,
+        object: "page" as const,
+        title: titleProperty?.title?.[0]?.plain_text ?? "Untitled",
+      };
+    }),
+  );
 
   const dataSources: NotionDataSource[] = dataSourcesResponse.results.map(
     (ds: any) => ({
