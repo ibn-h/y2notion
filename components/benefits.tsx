@@ -1,6 +1,6 @@
 "use client";
 
-import { FaBolt, FaLock, FaGlobe } from "react-icons/fa";
+import { FaBolt, FaLock, FaListUl } from "react-icons/fa";
 
 function Benefits() {
   const reasons = [
@@ -17,10 +17,10 @@ function Benefits() {
         "Your summary lands exactly where your notes already live. No copy-pasting required.",
     },
     {
-      icon: FaGlobe,
-      title: "Works in any language",
+      icon: FaListUl,
+      title: "Built to skim",
       description:
-        "Get a summary in the same language as the video — no extra setup.",
+        "Clear headings and bullet points, so you find what matters at a glance.",
     },
   ];
 

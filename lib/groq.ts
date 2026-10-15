@@ -26,5 +26,8 @@ export async function summarizeToMd(transcript: string) {
     model: "openai/gpt-oss-20b",
   });
 
+  console.log(transcript);
+  console.log(chatCompletion.choices[0]);
+
   return chatCompletion.choices[0]?.message?.content || "";
 }

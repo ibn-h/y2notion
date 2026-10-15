@@ -45,19 +45,9 @@ We reserve the right to suspend access for any account found in violation of thi
 
 ---
 
-## 5. Subscriptions and Payment
+## 5. Free Service
 
-### 5.1 Free and Pro tiers
-Y2Notion offers a free tier with usage limits and a paid "Pro" tier with expanded usage.
-
-### 5.2 Billing
-Pro subscriptions are billed on a recurring basis (monthly) through our payment processor, Stripe. By subscribing, you authorize us to charge your chosen payment method automatically each billing cycle.
-
-### 5.3 Cancellation
-You may cancel your Pro subscription at any time through the billing portal. Cancellation takes effect at the end of the current billing period; we do not provide partial refunds for unused time unless required by applicable law.
-
-### 5.4 Failed payments
-If a payment fails, we may suspend Pro features until payment is resolved.
+Y2Notion is currently provided free of charge. We reserve the right to introduce usage limits or paid features in the future. If we do, we will inform you in advance, and any paid features will be subject to separate terms you can accept or decline.
 
 ---
 
@@ -68,7 +58,6 @@ Y2Notion relies on third-party services to function, including:
 - **YouTube** — for sourcing publicly available transcripts
 - **Notion** — for saving summaries to your workspace (via your explicit OAuth authorization)
 - **Groq** — for AI-generated summarization
-- **Stripe** — for payment processing
 - **Clerk** — for authentication and account management
 
 Your use of these integrations is also subject to each provider's own terms. We are not responsible for the availability, accuracy, or conduct of these third-party services, and we are not liable for any interruption or change in their behavior.
@@ -131,5 +120,3 @@ If you have questions about these Terms, please contact us at:
 **Email:** [y2notion-support@gmail.com]
 
 ---
-
-*This document is provided as a general template and does not constitute legal advice. We recommend having it reviewed by a qualified lawyer before publishing, particularly regarding GDPR compliance given the use of Clerk, Stripe, and Notion as data processors.*
