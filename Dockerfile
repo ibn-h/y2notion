@@ -47,6 +47,9 @@ COPY . .
 ENV NODE_ENV=production
 
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ARG NEXT_BASE_PATH
+ARG NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  basePath: "/y2notion",
+  basePath: process.env.NEXT_BASE_PATH || "",
 };
 
 export default nextConfig;
