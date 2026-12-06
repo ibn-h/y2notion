@@ -12,6 +12,8 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const videoId = searchParams.get("v");
 
+  if (!supabase) return NextResponse.json({ summary: null });
+
   try {
     const { data } = await supabase
       .from("summaries")
@@ -40,6 +42,8 @@ export async function POST(request: Request) {
   }
 
   const { videoId, summary } = parsed.data;
+
+  if (!supabase) return NextResponse.json({ success: true });
 
   try {
     await supabase
