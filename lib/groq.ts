@@ -13,9 +13,11 @@ Keep the summary concise but comprehensive. Focus on the key points and insights
 
 Transcript:`;
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+let groq: Groq | null = null;
 
 export async function summarizeToMd(transcript: string) {
+  if (!groq) groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
   const chatCompletion = await groq.chat.completions.create({
     messages: [
       {

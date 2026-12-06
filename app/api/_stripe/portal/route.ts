@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const stripe: Stripe | null = null;
 
 export async function POST() {
   const { userId } = await auth();
@@ -18,6 +18,10 @@ export async function POST() {
       { error: "No subscription found" },
       { status: 400 },
     );
+  }
+
+  if (!stripe) {
+    return NextResponse.json({ error: "Stripe is disabled" }, { status: 500 });
   }
 
   try {
